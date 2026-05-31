@@ -18,13 +18,13 @@ export default function Login() {
         password,
       });
 
-   
+
       localStorage.setItem("token", response.data.token);
 
-    
+
       navigate("/Dashboard");
     } catch (err) {
-     
+
       toast.error(err.response?.data?.message || "Login failed! Please try again.", {
         position: "top-right",
         autoClose: 3000,
@@ -85,7 +85,7 @@ export default function Login() {
         </div>
       </div>
 
-     
+
       <ToastContainer />
     </div>
   );
