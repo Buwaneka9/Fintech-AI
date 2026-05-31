@@ -13,7 +13,7 @@ const Home = () => {
         <p className="paragraph font-[Nunito], sans-serif text-lg sm:text-xl leading-relaxed mb-8">
           Take control of your finances with our intelligent budget prediction tool. Powered by AI, our application helps you plan and manage your budget by analyzing spending patterns and forecasting future expenses. Stay on track with personalized insights for smarter financial decisions.
         </p>
-        <form id="form" autoComplete="off" className="relative flex items-center">
+        <form id="form" autoComplete="off" className="relative flex items-center gap-4">
           <button type="submit" className="btn bg-gradient-to-r from-[#76A73F] via-[#338F76] to-[#7398F2] text-white text-lg font-medium px-6 py-3 rounded-lg shadow-md hover:bg-gradient-to-l transition-all">
             <span><a href='/Login'>Login</a></span>
             <ion-icon name="arrow-forward-outline"></ion-icon>

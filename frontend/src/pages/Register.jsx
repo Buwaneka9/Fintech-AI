@@ -342,7 +342,7 @@ export default function Register() {
                 >
                     {/* Header */}
                     <div className="text-center mb-8">
-                        <p className="text-xs tracking-[0.25em] uppercase text-white/30 mb-2">thalviln</p>
+
                         <h1
                             className="text-3xl text-[#e8e0d0] leading-tight"
                             style={{ fontFamily: "'DM Serif Display', serif" }}
