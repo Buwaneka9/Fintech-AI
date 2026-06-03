@@ -8,7 +8,7 @@ const CategoryWiseExpensesChart = () => {
   useEffect(() => {
     const fetchCategoryExpenses = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/Expenses/getCategoryWise"); 
+        const response = await axios.get("http://localhost:5000/api/Expenses/getCategoryWise");
         const formattedData = response.data.map((item) => ({
           name: item._id,
           value: item.totalAmount,
@@ -22,7 +22,7 @@ const CategoryWiseExpensesChart = () => {
     fetchCategoryExpenses();
   }, []);
 
-  const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#A020F0", "#FF4560"]; // Customize colors
+  const COLORS = ["#1e94fb", "#00C49F", "#FFBB28", "#FF8042", "#A020F0", "#FF4560"]; // Customize colors
 
   return (
     <div className="bg-white p-4 rounded-lg shadow-md w-full max-w-2xl mx-auto">
