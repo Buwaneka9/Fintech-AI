@@ -5,14 +5,13 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 
-//search dfdfddddd
 const AAddExps = () => {
 
 
   const [formdata, setFormdata] = useState({
     name: '',
     description: '',
-    category: '', 
+    category: '',
     amount: '',
     date: '',
     responsiblePerson: '',
@@ -23,26 +22,25 @@ const AAddExps = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    
-    if ((name === 'amount') && isNaN(value)) {
-      toast.error(`${name.charAt(0).toUpperCase() + name.slice(1)} must be a number`);
+
+    if (name === 'amount' && isNaN(value)) {
+      toast.error('Amount must be a numeric value.');
       return;
     }
 
-    if ((name === 'name' || name==='responsiblePerson') && /[^a-zA-Z\s]/.test(value)) {
-      toast.error('Full Name must contain only alphabetic characters');
+    if ((name === 'name' || name === 'responsiblePerson') && /[^a-zA-Z\s]/.test(value)) {
+      toast.error('Name fields may only include letters and spaces.');
       return;
     }
-    if (name === "phone") {
-      if (!/^\d*$/.test(value)) {
-        toast.error("Phone number must contain only numbers.");
-        return;
-      }
-    }
-    
-  
 
-    
+    if (name === 'phone' && !/^\d*$/.test(value)) {
+      toast.error('Contact number must contain only digits.');
+      return;
+    }
+
+
+
+
     setFormdata(prevState => ({
       ...prevState,
       [name]: value
@@ -53,23 +51,23 @@ const AAddExps = () => {
     e.preventDefault();
 
     if (formdata.phone.length !== 10) {
-      toast.error("Phone number must be exactly 10 digits.");
+      toast.error('Contact number must be exactly 10 digits.');
       return;
     }
-  
+
     try {
-      const response = await axios.post(`http://localhost:5000/api/Expenses/createExpenses`, formdata);
+      const response = await axios.post('http://localhost:5000/api/Expenses/createExpenses', formdata);
       console.log(response.data);
-      toast.success('Expenses added successfully');
+      toast.success('Expense record submitted successfully.');
       setFormdata({
         name: '',
         description: '',
-        category: '', 
+        category: '',
         amount: '',
         date: '',
         responsiblePerson: '',
         notes: '',
-        phone: '', 
+        phone: '',
       });
     } catch (error) {
       console.error('Error adding Expenses:', error);
@@ -84,129 +82,121 @@ const AAddExps = () => {
 
 
 
-    return (
-        <div className="bg-gradient-to-r from-[#434570] to-[#232439] h-screen w-full">
-            <ExepenseSidebar />
-          
-       
-  <div className="form_wrapper bg-black bg-opacity-40 w-full max-w-md p-6 mx-auto my-8 shadow-md rounded-lg">
-    <div className="title_container text-center mb-6">
-      <h2 className="text-xl font-extrabold text-white">Add Expenses</h2>
-    </div>
-    <div className="row">
-      <div>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            value={formdata.name}
-            onChange={handleChange}
-            placeholder="Pay To"
-            
-            required
-            className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          />
-          <input
-            type="text"
-            value={formdata.description}
-            onChange={handleChange}
-            name="description"
-            placeholder="description"
-           
-            required
-            className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          />
-          <select
-  name="category"
-  value={formdata.category}
-  onChange={handleChange}
-  required
-  className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
->
-  <option value="" disabled>Select a category</option>
-  <option value="Administrative">Administrative</option>
-  <option value="esearch & Development">esearch & Development</option>
-  <option value="Sales and Distribution">Sales and Distribution</option>
-  <option value="T and Software">IT and Software</option>
-  <option value="Entertainment and Hospitality">Entertainment and Hospitality</option>
+  return (
+    <div className="bg-gradient-to-r from-[#7f1d1d] to-[#3b0d0d] h-screen w-full">
+      <ExepenseSidebar />
 
-</select>
 
-          <input
-            type="text"
-            name="amount"
-            value={formdata.amount}
-            onChange={handleChange}
-            placeholder="amount"
-           
-            required
-            className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          />
-          <input
-            type="date"
-            name="date"
-            value={formdata.date}
-            onChange={handleChange}
-            placeholder="date"
-           
-            required
-            className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          />
-          <input
-            type="text"
-            name="responsiblePerson"
-            value={formdata.responsiblePerson}
-            onChange={handleChange}
-            placeholder="responsiblePerson"
-           
-            required
-            className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          />
-          <input
-            type="text"
-            name="notes"
-            value={formdata.notes}
-            onChange={handleChange}
-            placeholder="notes"
-            
-            required
-            className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          />
-          <input
-            type="text"
-            name="phone"
-            value={formdata.phone}
-            onChange={handleChange}
-            placeholder="Contact Number"
-            
-            required
-            className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          
-          />
-          
-          <input
-            type="submit"
-            value="Add Expenses"
-            className="w-full p-2 bg-blue-900 text-white font-semibold rounded-md cursor-pointer hover:bg-black focus:outline-none focus:ring-2 focus:ring-yellow-500"
-          />
-        </form>
+      <div className="form_wrapper bg-red-900 bg-opacity-25 w-full max-w-md p-6 mx-auto my-8 shadow-md rounded-lg border border-red-600">
+        <div className="title_container text-center mb-6">
+          <h2 className="text-xl font-extrabold text-white">Add Expense</h2>
+        </div>
+        <div className="row">
+          <div>
+            <form onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="name"
+                value={formdata.name}
+                onChange={handleChange}
+                placeholder="Payee"
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
+              />
+              <input
+                type="text"
+                value={formdata.description}
+                onChange={handleChange}
+                name="description"
+                placeholder="Description"
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
+              />
+              <select
+                name="category"
+                value={formdata.category}
+                onChange={handleChange}
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
+              >
+                <option value="" disabled>Select a category</option>
+                <option value="Administrative">Administrative</option>
+                <option value="Research & Development">Research & Development</option>
+                <option value="Sales and Distribution">Sales and Distribution</option>
+                <option value="IT and Software">IT and Software</option>
+                <option value="Entertainment and Hospitality">Entertainment and Hospitality</option>
+
+              </select>
+
+              <input
+                type="number"
+                name="amount"
+                value={formdata.amount}
+                onChange={handleChange}
+                placeholder="Amount"
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
+              />
+              <input
+                type="date"
+                name="date"
+                value={formdata.date}
+                onChange={handleChange}
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
+              />
+              <input
+                type="text"
+                name="responsiblePerson"
+                value={formdata.responsiblePerson}
+                onChange={handleChange}
+                placeholder="Responsible Person"
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
+              />
+              <input
+                type="text"
+                name="notes"
+                value={formdata.notes}
+                onChange={handleChange}
+                placeholder="Notes"
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
+              />
+              <input
+                type="text"
+                name="phone"
+                value={formdata.phone}
+                onChange={handleChange}
+                placeholder="Contact Number"
+                required
+                className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
+
+              />
+
+              <input
+                type="submit"
+                value="Submit Expense"
+                className="w-full p-2 bg-red-700 text-white font-semibold rounded-md cursor-pointer hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-300"
+              />
+            </form>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-  <ToastContainer 
-        position="top-center" 
-        autoClose={5000} 
+      <ToastContainer
+        position="top-center"
+        autoClose={5000}
         hideProgressBar
         closeButton={false}
-        toastClassName="custom-toast"  
+        toastClassName="custom-toast"
       />
     </div>
- 
 
 
-      
-       
-    );
+
+
+
+  );
 };
 
 export default AAddExps;
