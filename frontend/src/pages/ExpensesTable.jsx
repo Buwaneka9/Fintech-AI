@@ -58,7 +58,7 @@ const ExpensesTable = () => {
   };
 
   return (
-    <div className="bg-gradient-to-r from-[#434570] to-[#232439] h-screen w-full flex">
+    <div className="bg-gradient-to-r from-[#9f1d1d] to-[#1b0d0d] h-screen w-full flex">
       {/* Sidebar */}
       <ExepenseSidebar isActive={isSidebarActive} toggleSidebar={toggleSidebar} />
 

@@ -83,11 +83,11 @@ const AAddExps = () => {
 
 
   return (
-    <div className="bg-gradient-to-r from-[#7f1d1d] to-[#3b0d0d] h-screen w-full">
+    <div className="bg-gradient-to-r from-[#9f1d1d] to-[#1b0d0d] h-screen w-full">
       <ExepenseSidebar />
 
 
-      <div className="form_wrapper bg-red-900 bg-opacity-25 w-full max-w-md p-6 mx-auto my-8 shadow-md rounded-lg border border-red-600">
+      <div className="form_wrapper bg-black-500 bg-opacity-25 w-full max-w-md p-6 mx-auto my-8 shadow-md rounded-lg border border-600">
         <div className="title_container text-center mb-6">
           <h2 className="text-xl font-extrabold text-white">Add Expense</h2>
         </div>
