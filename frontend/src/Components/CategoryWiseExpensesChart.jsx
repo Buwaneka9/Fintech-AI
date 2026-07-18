@@ -26,7 +26,7 @@ const CategoryWiseExpensesChart = () => {
 
   return (
     <div className="bg-white p-4 rounded-lg shadow-md w-full max-w-2xl mx-auto">
-      <h2 className="text-black text-xl font-bold mb-4">Category Wise Expenses</h2>
+      <h2 className="text-black text-xl font-bold mb-4 text-center">Category Wise Expenses</h2>
       <PieChart width={400} height={400}>
         <Pie data={data} cx="50%" cy="50%" outerRadius={120} fill="#8884d8" dataKey="value">
           {data.map((_, index) => (

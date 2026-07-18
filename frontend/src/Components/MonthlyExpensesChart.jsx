@@ -25,7 +25,7 @@ const MonthlyExpensesChart = () => {
   return (
     <div className="bg-white p-4 rounded-lg shadow-md w-full max-w-2xl mx-auto">
       <h2 className="text-xl font-bold text-center mb-4">Monthly Expenses</h2>
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={400}>
         <BarChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 30 }}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="month" tick={{ fontSize: 12 }} angle={-45} textAnchor="end" />
