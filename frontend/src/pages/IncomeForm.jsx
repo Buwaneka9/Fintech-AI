@@ -107,7 +107,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
           <h2 className="text-xl font-bold mb-4 text-[#c9a84c]">Add New Income</h2>
 
           <div className="mb-2">
-            <label className="block font-medium">Income Source</label>
+            <label className="block font-medium text-[#ef4444]">Income Source</label>
             <select
               name="incomeSource"
               value={formData.incomeSource}
@@ -126,7 +126,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
           </div>
 
           <div className="mb-2">
-            <label className="block font-medium">Income Type</label>
+            <label className="block font-medium text-[#ef4444]">Income Type</label>
             <select
               name="incomeType"
               value={formData.incomeType}
@@ -143,7 +143,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
           </div>
 
           <div className="mb-2">
-            <label className="block font-medium">Income Category</label>
+            <label className="block font-medium text-[#ef4444]">Income Category</label>
             <select
               name="incomeCategory"
               value={formData.incomeCategory}
@@ -161,7 +161,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
           </div>
 
           <div className="mb-2">
-            <label className="block font-medium">Amount</label>
+            <label className="block font-medium text-[#ef4444]">Amount</label>
             <input
               type="text"
               name="amount"
@@ -172,7 +172,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
             />
           </div>
           <div className="mb-2">
-            <label className="block font-medium">Date:</label>
+            <label className="block font-medium text-[#ef4444]">Date:</label>
             <input
               type="date"
               name="date"
@@ -183,7 +183,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
             />
           </div>
           <div className="mb-2">
-            <label className="block font-medium">Phone</label>
+            <label className="block font-medium text-[#ef4444]">Phone</label>
             <input
               name="phone"
               value={formData.phone}
@@ -194,7 +194,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
           </div>
 
           <div className="mb-2">
-            <label className="block font-medium">Description (optional)</label>
+            <label className="block font-medium text-[#ef4444]">Description (optional)</label>
             <textarea
               name="description"
               value={formData.description}
