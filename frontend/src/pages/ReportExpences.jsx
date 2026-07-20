@@ -111,7 +111,7 @@ const ReportExpences = () => {
         <div className="mb-6 flex justify-center space-x-4">
           <button
             onClick={generateReport}
-            className="inline-flex items-center gap-3 bg-[#c9a84c] text-[#081019] px-4 py-2 rounded-md font-semibold hover:bg-[#b69544] transition-shadow border" 
+            className="inline-flex items-center gap-3 bg-[#c9a84c] text-[#081019] px-4 py-2 rounded-md font-semibold hover:bg-[#b69544] transition-shadow border"
             style={{ borderColor: 'rgba(0,0,0,0.06)' }}
             title="Export current filtered expenses to a PDF file"
             aria-label="Export PDF report"
