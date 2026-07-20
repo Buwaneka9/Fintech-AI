@@ -203,7 +203,12 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
             ></textarea>
           </div>
 
-          <button type="submit" className="bg-blue-500 text-white px-4 py-2 w-full rounded hover:bg-blue-600">
+          <button
+            type="submit"
+            className="inline-flex items-center justify-center gap-2 bg-[#c9a84c] text-[#081019] px-4 py-2 w-full rounded-md font-semibold hover:bg-[#b69544] transition-shadow shadow-md border"
+            style={{ borderColor: 'rgba(0,0,0,0.06)' }}
+            aria-label="Submit income form"
+          >
             Submit
           </button>
         </form>
