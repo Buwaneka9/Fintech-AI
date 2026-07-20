@@ -53,14 +53,14 @@ const BudgetPage = () => {
     const doc = new jsPDF();
     const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
     const fileName = `budget-report-${timestamp}.pdf`;
-  
+
     const title = "Budget Report";
     const titleWidth = doc.getTextWidth(title);
     const pageWidth = doc.internal.pageSize.width;
     const titleX = (pageWidth - titleWidth) / 2;
-  
+
     doc.text(title, titleX, 10);
-  
+
 
     doc.autoTable({
       head: [["Amount", "Category", "Notes", "Start Date", "End Date"]],
@@ -72,28 +72,28 @@ const BudgetPage = () => {
         budget.responsiblePerson,
         budget.phone
       ]),
-      theme: "grid",  
+      theme: "grid",
       headStyles: { fillColor: [0, 0, 0] },
       bodyStyles: { fillColor: [240, 240, 240] },
     });
-  
+
 
     doc.save(fileName);
   };
 
 
-  
+
 
   const formatNumbers = (x) => {
     return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   };
 
-  
+
 
   return (
     <div className="bg-gradient-to-r from-[#434570] to-[#232439] h-[1000px] w-full ">
 
-      <BudgetSideBar onGenerateReport={generateReport}/>
+      <BudgetSideBar onGenerateReport={generateReport} />
       <div className="flex-1 overflow-y-auto p-6 text-white mx-[210px] ml-[210px] mr-[30px]">
         <div className="text-center mb-6">
           <h1 className="text-3xl font-bold text-[#c9a84c]">Budget Dashboard</h1>
@@ -136,8 +136,8 @@ const BudgetPage = () => {
                 <th className="px-4 py-2">Phone</th>
                 <th className="px-4 py-2">Actions</th>
               </tr>
-        
-              
+
+
             </thead>
             <tbody>
               {filteredBudgets.map((budget) => (
@@ -165,14 +165,14 @@ const BudgetPage = () => {
           </table>
         </div>
       </div>
-       <ToastContainer 
+      <ToastContainer
 
-              position="top-center" 
-              autoClose={5000} 
-              hideProgressBar
-              closeButton={false}
-              toastClassName="custom-toast"  
-            />
+        position="top-center"
+        autoClose={5000}
+        hideProgressBar
+        closeButton={false}
+        toastClassName="custom-toast"
+      />
 
     </div>
   );
