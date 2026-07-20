@@ -37,10 +37,10 @@ const IncomeList = () => {
         );
       })
       .catch((error) => console.error("Error fetching incomes:", error));
-  
-    };
 
-    
+  };
+
+
 
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this income entry?")) {
@@ -69,7 +69,7 @@ const IncomeList = () => {
         return;
       }
     }
-  
+
     // Validate phone: only digits (Updated)
     if (field === "phone") {
       if (!/^\d*$/.test(value)) {
@@ -77,7 +77,7 @@ const IncomeList = () => {
         return;
       }
     }
-  
+
     // Validate date: can't be a future date
     if (field === "date") {
       const today = new Date().toISOString().split("T")[0];
@@ -86,14 +86,14 @@ const IncomeList = () => {
         return;
       }
     }
-  
+
     // If all validations pass, update editedIncome state
     setEditedIncome((prev) => ({
       ...prev,
       [id]: { ...prev[id], [field]: value },
     }));
   };
-  
+
 
   const handleUpdate = async (id) => {
     // Phone number must be exactly 10 digits before saving
@@ -102,7 +102,7 @@ const IncomeList = () => {
       toast.error("Phone number must be exactly 10 digits.");
       return;
     }
-  
+
     const { _id, date, ...payload } = editedIncome[id];
     try {
       const response = await fetch(`${API_URL}/incomes/${id}`, {
@@ -122,14 +122,14 @@ const IncomeList = () => {
       toast.error("Error updating income.");
     }
   };
-  
+
 
   // Function to download PDF 
   const downloadPDF = () => {
     const doc = new jsPDF();
 
     // Define table columns and rows
-    const columns = ['Income Source', 'Category', 'Type', 'Amount', 'Description', 'Date','phone'];
+    const columns = ['Income Source', 'Category', 'Type', 'Amount', 'Description', 'Date', 'phone'];
     const rows = incomes.map((income) => [
       income.incomeSource,
       income.incomeCategory,
@@ -176,7 +176,7 @@ const IncomeList = () => {
 
       {/* Main Content */}
       <div className="flex-1 overflow-auto p-6">
-        <h2 className="text-4xl font-bold mb-4 text-center text-white">Income Entries</h2>
+        <h2 className="text-4xl font-bold mb-4 text-center text-[#c9a84c]">Income Entries</h2>
 
         {/* Search Bar */}
         <div className="relative w-full max-w-lg mx-auto">
@@ -200,7 +200,7 @@ const IncomeList = () => {
           <table className="w-full bg-black bg-opacity-40 border border-gray-200">
             <thead className="bg-gray-400 text-white">
               <tr>
-                {['Income Source', 'Category', 'Type', 'Amount', 'Description', 'Date','phone', 'Actions'].map((header) => (
+                {['Income Source', 'Category', 'Type', 'Amount', 'Description', 'Date', 'phone', 'Actions'].map((header) => (
                   <th key={header} className="py-3 px-4 border-b text-center">{header}</th>
                 ))}
               </tr>
@@ -210,7 +210,7 @@ const IncomeList = () => {
                 <tr key={income._id} className="text-center border-b hover:bg-slate-800 transition">
                   {editingRow === income._id ? (
                     <>
-                      
+
                       <td className="py-2 px-4 border-b ">
                         <select
                           value={editedIncome[income._id]?.incomeSource || ''}
@@ -251,7 +251,7 @@ const IncomeList = () => {
                           <option value="one-time">One-time</option>
                           <option value="Weekly">Weekly</option>
                           <option value="Monthly">Monthly</option>
-                          <option value="Annually">Annualy</option> 
+                          <option value="Annually">Annualy</option>
                         </select>
                       </td>
                       <td className="py-2 px-4 border-b">
@@ -337,12 +337,12 @@ const IncomeList = () => {
           </table>
         </div>
 
-        
 
-        
+
+
       </div>
-      <ToastContainer/>
-   
+      <ToastContainer />
+
     </div>
   );
 };
