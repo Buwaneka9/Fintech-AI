@@ -109,13 +109,28 @@ const ReportExpences = () => {
         </div>
 
         <div className="mb-6 flex justify-center space-x-4">
-          <button onClick={generateReport} className="bg-blue-500 text-white p-2 rounded-lg shadow-md">
-            Download PDF Report
+          <button
+            onClick={generateReport}
+            className="inline-flex items-center gap-3 bg-[#c9a84c] text-[#081019] px-4 py-2 rounded-md font-semibold hover:bg-[#b69544] transition-shadow border" 
+            style={{ borderColor: 'rgba(0,0,0,0.06)' }}
+            title="Export current filtered expenses to a PDF file"
+            aria-label="Export PDF report"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="#081019" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2v6l4-2" />
+              <rect x="3" y="8" width="18" height="13" rx="2" />
+            </svg>
+            Export PDF
           </button>
 
           <CSVLink data={csvData} filename="expenses-report.csv">
-            <button className="bg-green-500 text-white p-2 rounded-lg shadow-md">
-              Download CSV Report
+            <button className="inline-flex items-center gap-2 bg-gray-800 text-white px-4 py-2 rounded-md font-medium hover:bg-gray-700 transition-shadow border" style={{ borderColor: 'rgba(255,255,255,0.04)' }} title="Download CSV of current filtered expenses">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export CSV
             </button>
           </CSVLink>
         </div>
