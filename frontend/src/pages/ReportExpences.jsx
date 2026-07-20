@@ -67,7 +67,7 @@ const ReportExpences = () => {
     doc.text(title, titleX, 10);
 
     doc.autoTable({
-      head: [["Name", "Category", "Amount", "Date"]],
+      head: [["Description", "Category", "Amount (USD)", "Transaction Date"]],
       body: filteredExpenses.map(expense => [
         expense.name,
         expense.category,
@@ -83,7 +83,7 @@ const ReportExpences = () => {
   };
 
   const csvData = [
-    ['Name', 'Category', 'Amount', 'Date'],
+    ['Description', 'Category', 'Amount (USD)', 'Transaction Date'],
     ...filteredExpenses.map(expense => [
       expense.name,
       expense.category,
@@ -142,11 +142,11 @@ const ReportExpences = () => {
             <table className="min-w-full bg-gray-800 rounded-lg shadow-md">
               <thead>
                 <tr className="text-white bg-blue-900">
-                  <th className="py-4 px-8 text-left">Name</th>
+                  <th className="py-4 px-8 text-left">Description</th>
                   <th className="py-4 px-8 text-left">Category</th>
-                  <th className="py-4 px-8 text-left">Amount</th>
-                  <th className="py-4 px-8 text-left">Date</th>
-                  <th className="py-4 px-8 text-left">Actions</th>
+                  <th className="py-4 px-8 text-left">Amount (USD)</th>
+                  <th className="py-4 px-8 text-left">Transaction Date</th>
+                  <th className="py-4 px-8 text-left">Manage</th>
                 </tr>
               </thead>
               <tbody>
