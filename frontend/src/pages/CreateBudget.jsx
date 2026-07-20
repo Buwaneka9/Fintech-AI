@@ -111,7 +111,7 @@ const CreateBudget = () => {
       <div className="flex-1 bg-gradient-to-r from-[#434570] to-[#232439] min-h-screen py-10 px-6">
         <div className="max-w-md w-full p-6 bg-gray-900 text-white shadow-md rounded-lg mx-auto">
           <div className="flex justify-center mb-4">
-            <h2 className="text-2xl font-bold">Create Budget</h2>
+            <h2 className="text-2xl font-bold text-[#c9a84c]">Create Budget</h2>
           </div>
 
 
@@ -134,7 +134,7 @@ const CreateBudget = () => {
               <label className="block text-sm font-medium text-gray-300">
                 Category
               </label>
-              
+
               <select
                 name="category"
                 value={formData.category}
@@ -176,7 +176,7 @@ const CreateBudget = () => {
                 max={new Date().toISOString().split("T")[0]} // Prevent selecting today or future dates
                 className="mt-1 block w-full px-3 py-2 bg-gray-800 text-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
               />
-              
+
               {errors.startDate && <p className="text-red-500 text-sm">{errors.startDate}</p>}
             </div>
 
