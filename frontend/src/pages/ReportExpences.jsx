@@ -174,8 +174,8 @@ const ReportExpences = () => {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="5" className="py-4 px-8 text-white text-center">
-                      No expenses found for the search criteria.
+                    <td colSpan="5" className="py-4 px-8 text-[#c9a84c] text-center font-medium">
+                      No expenses found.
                     </td>
                   </tr>
                 )}
