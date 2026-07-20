@@ -5,14 +5,14 @@ import IncomeSidebar from '../Components/IncomeSidebar';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-const IncomeForm = ({ onIncomeAdded = () => {} }) => {
+const IncomeForm = ({ onIncomeAdded = () => { } }) => {
   const [formData, setFormData] = useState({
     incomeSource: '',
     description: '',
     incomeCategory: '',
     incomeType: '',
     amount: '',
-    date:'',
+    date: '',
     phone: '',
   });
   const navigate = useNavigate();
@@ -22,16 +22,16 @@ const IncomeForm = ({ onIncomeAdded = () => {} }) => {
     const { name, value } = e.target;
 
     if ((name === 'amount') && isNaN(value)) {
-          toast.error(`${name.charAt(0).toUpperCase() + name.slice(1)} must be a number`);
-          return;
-        }
+      toast.error(`${name.charAt(0).toUpperCase() + name.slice(1)} must be a number`);
+      return;
+    }
 
-        if (name === "phone") {
-              if (!/^\d*$/.test(value)) {
-                toast.error("Phone number must contain only numbers.");
-                return;
-              }
-            }
+    if (name === "phone") {
+      if (!/^\d*$/.test(value)) {
+        toast.error("Phone number must contain only numbers.");
+        return;
+      }
+    }
 
 
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -42,9 +42,9 @@ const IncomeForm = ({ onIncomeAdded = () => {} }) => {
 
 
     if (formData.phone.length !== 10) {
-          toast.error("Phone number must be exactly 10 digits.");
-          return;
-        }
+      toast.error("Phone number must be exactly 10 digits.");
+      return;
+    }
     setError('');
 
     // Check if the first four fields are filled
@@ -76,7 +76,7 @@ const IncomeForm = ({ onIncomeAdded = () => {} }) => {
 
       const newIncome = await response.json();
       onIncomeAdded(newIncome);
-      
+
       // Display toast message on success
       toast.success("Income successfully added!");
 
@@ -87,7 +87,7 @@ const IncomeForm = ({ onIncomeAdded = () => {} }) => {
         incomeCategory: '',
         incomeType: '',
         amount: '',
-        date:'',
+        date: '',
         phone: '',
       });
     } catch (err) {
@@ -104,7 +104,7 @@ const IncomeForm = ({ onIncomeAdded = () => {} }) => {
       {/* Main Content */}
       <div className="flex-1 overflow-auto p-6">
         <form onSubmit={handleSubmit} className="p-4 border rounded-xl shadow max-w-md mx-auto bg-slate-600 mt-10">
-          <h2 className="text-xl font-bold mb-4">Add New Income</h2>
+          <h2 className="text-xl font-bold mb-4 text-[#c9a84c]">Add New Income</h2>
 
           <div className="mb-2">
             <label className="block font-medium">Income Source</label>
