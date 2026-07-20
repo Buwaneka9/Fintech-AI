@@ -15,13 +15,13 @@ const Welcome = () => {
 
 
         <motion.h1
-          className="text-center text-4xl text-white font-extrabold mb-8"
-          style={{ fontFamily: 'Times New Roman' }}
+          className="text-center text-4xl font-extrabold mb-8"
+          style={{ fontFamily: 'Times New Roman', color: '#ffffff' }}
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Welcome To <span className="text-black mt-[300px]">FinTech</span> Dashboard
+          <span className="text-[#c9a84c]">Welcome</span> To <span className="text-[#ffffff]">FinTech</span> Dashboard
         </motion.h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl ml-[250px] mr-[100px] mt-[100px]">
