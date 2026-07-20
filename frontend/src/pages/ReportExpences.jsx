@@ -96,7 +96,7 @@ const ReportExpences = () => {
     <div className="bg-gradient-to-r from-[#434570] to-[#232439] h-screen w-full flex">
       <ExepenseSidebar isActive={isSidebarActive} toggleSidebar={toggleSidebar} />
       <div className={`container mx-auto p-6 transition-all ${isSidebarActive ? 'ml-[225px]' : 'ml-0'}`}>
-        <h2 className="text-3xl font-bold mb-6 text-center text-white">All Expenses</h2>
+        <h2 className="text-3xl font-bold mb-6 text-center text-[#c9a84c]">All Expenses</h2>
 
         <div className="mb-6 flex justify-center">
           <input
