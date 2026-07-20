@@ -191,7 +191,7 @@ const IncomeList = () => {
 
         {/* Total Income Card */}
         <div className="max-w-md mx-auto shadow-lg rounded-xl p-6 mb-8 bg-slate-200 bg-opacity-20 mt-4 ">
-          <h3 className="text-2xl font-bold text-center text-green-400">Total Income</h3>
+          <h3 className="text-2xl font-bold text-center text-[#c9a84c]">Total Income</h3>
           <p className="text-center text-3xl font-semibold mt-4">Rs:{formatNumbers(totalIncome.toFixed(2))}</p>
         </div>
 
