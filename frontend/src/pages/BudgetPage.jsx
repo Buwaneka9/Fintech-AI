@@ -96,7 +96,7 @@ const BudgetPage = () => {
       <BudgetSideBar onGenerateReport={generateReport}/>
       <div className="flex-1 overflow-y-auto p-6 text-white mx-[210px] ml-[210px] mr-[30px]">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold">Budget Page</h1>
+          <h1 className="text-2xl font-bold">Budget Dashboard</h1>
           <div className="flex space-x-4">
             <button
               onClick={generateReport}

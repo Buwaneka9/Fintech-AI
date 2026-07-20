@@ -1,100 +1,63 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FaHome, FaPlusCircle, FaListAlt, FaChartPie, FaBars } from 'react-icons/fa';
+import logo from '../Assests/logo.webp';
 
 const BudgetSideBar = () => {
   const [isActive, setIsActive] = useState(false);
 
-  const toggleSidebar = () => {
-    setIsActive(!isActive);
-  };
-
   return (
     <div className={`flex ${isActive ? 'ml-0' : 'ml-[225px]'} transition-all`}>
-      {/* Sidebar */}
-      <div
-        className={`fixed top-0 left-0 w-[225px] h-full bg-[#070c21] p-5 transition-all ${
-          isActive ? 'left-[-225px]' : 'left-0'
-        }`}
+      <aside
+        className={`fixed top-0 left-0 w-[225px] h-full bg-[#0F1B3C] p-5 transition-all ${isActive ? 'left-[-225px]' : 'left-0'}`}
+        aria-label="Budget navigation"
       >
-        <div className="profile text-center mb-8">
-          <img
-            className="w-[100px] h-[100px] rounded-full mx-auto"
-            src="https://files.oaiusercontent.com/file-UYg8mfjz5HuxB9YBFknZrv?se=2025-03-21T09%3A20%3A12Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dcb639c4d-a1ef-4866-b029-331b7248b0e8.webp&sig=ia6eWTG7%2Bv0dgXxhQRk574fbMfPtJ21L4eOjaxuIWbU%3D"
-            alt="profile_picture"
-          />
-          <h3 className="text-white mt-4">Fintech</h3>
-          <p className="text-[#c0f0fd] text-sm">Finance Application</p>
-          <p className="text-[#c0f0fd] text-sm">Management Categories</p>
+        <div className="text-center mb-8">
+          <img src={logo} alt="SmartFin logo" className="w-20 h-20 mx-auto rounded-xl object-cover shadow-lg" />
+          <h3 className="text-xl font-semibold text-[#c9a84c] mt-3">SmartFin Budget</h3>
+          <p className="text-sm text-gray-300 mt-1">Plan, track and optimize</p>
         </div>
-        <ul>
-          <li>
-            <a
-              href="#"
-              className="block py-3 px-7 text-white text-lg border-b border-[#10558d] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item">
-                <a href="/Dashboard">Go Home</a>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="/create-budget"
-              className="block py-3 px-7 text-white text-lg border-b border-[#10558d] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item text-center">Add Budget</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="/BudgetHome"
-              className="block py-3 px-7 text-white text-lg border-b border-[#10558d] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item text-center">All Details</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="/BudgetHome"
-              className="block py-3 px-7 text-white text-lg border-b border-[#41494f] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item text-center">Report</span>
-            </a>
-          </li>
-        </ul>
-      </div>
 
-      {/* Main Content */}
+        <nav>
+          <ul className="space-y-2">
+            <li>
+              <Link to="/Dashboard" className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-100 hover:bg-[#112744] transition">
+                <FaHome className="text-[#c9a84c] w-5 h-5" />
+                <span className="font-medium">Dashboard</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/create-budget" className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-100 hover:bg-[#112744] transition">
+                <FaPlusCircle className="text-[#c9a84c] w-5 h-5" />
+                <span className="font-medium">Add Budget</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/BudgetHome" className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-100 hover:bg-[#112744] transition">
+                <FaListAlt className="text-[#c9a84c] w-5 h-5" />
+                <span className="font-medium">All Details</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/BudgetHome" className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-100 hover:bg-[#112744] transition">
+                <FaChartPie className="text-[#c9a84c] w-5 h-5" />
+                <span className="font-medium">Report</span>
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
       <div className="flex-1">
-        {/* Top Navbar */}
-        <div className="flex items-center justify-between bg-[#070c21] p-5">
-          {/* Toggle Button */}
+        <header className="flex items-center justify-between bg-[#0F1B3C] p-4 border-b border-gray-800">
           <button
-            onClick={toggleSidebar}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              fontSize: '30px',
-              color: '#fff',
-              cursor: 'pointer',
-              zIndex: 10
-            }}
+            onClick={() => setIsActive(!isActive)}
+            aria-label="Toggle sidebar"
+            className="text-white text-2xl p-2 rounded-xl hover:bg-[#112744] transition"
           >
-            ☰ {/* Simple hamburger button using Unicode */}
+            <FaBars />
           </button>
-        </div>
-        {/* Content */}
+        </header>
       </div>
     </div>
   );
