@@ -95,18 +95,18 @@ const BudgetPage = () => {
 
       <BudgetSideBar onGenerateReport={generateReport}/>
       <div className="flex-1 overflow-y-auto p-6 text-white mx-[210px] ml-[210px] mr-[30px]">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold">Budget Dashboard</h1>
-          <div className="flex space-x-4">
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-bold text-[#c9a84c]">Budget Dashboard</h1>
+          <div className="mt-4 flex flex-col md:flex-row md:justify-center items-center gap-4">
             <button
               onClick={generateReport}
-              className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-4 py-2 bg-[#c9a84c] text-[#081019] rounded-md hover:bg-[#b69544] focus:outline-none focus:ring-2 focus:ring-[#c9a84c]"
             >
               Generate Report
             </button>
             <button
               onClick={() => navigate("/create-budget")}
-              className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-4 py-2 bg-[#c9a84c] text-[#081019] rounded-md hover:bg-[#b69544] focus:outline-none focus:ring-2 focus:ring-[#c9a84c]"
             >
               Create Budget
             </button>
