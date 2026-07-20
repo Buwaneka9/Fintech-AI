@@ -1,112 +1,67 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FaHome, FaRegChartBar, FaWallet, FaPercent, FaRobot, FaBars } from 'react-icons/fa';
+import logo from '../Assests/logo.webp';
 
 const SideBar = () => {
-  const [isActive, setIsActive] = useState(false);
-
-  const toggleSidebar = () => {
-    setIsActive(!isActive);
-  };
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div className={`flex ${isActive ? 'ml-0' : 'ml-[225px]'} transition-all`}>
-      {/* Sidebar */}
-      <div
-        className={`fixed top-0 left-0 w-[225px] h-full bg-[#070c21] p-5 transition-all ${
-          isActive ? 'left-[-225px]' : 'left-0'
-        }`}
+    <div className={`flex ${isCollapsed ? 'ml-0' : 'ml-[225px]'} transition-all`}>
+      <nav
+        className={`fixed top-0 left-0 w-[225px] h-full bg-[#0F1B3C] p-5 transition-all ${isCollapsed ? 'left-[-225px]' : 'left-0'}`}
+        aria-label="Main navigation"
       >
-        <div className="profile text-center mb-8">
-          <img
-            className="w-[100px] h-[100px] rounded-full mx-auto"
-            src="src/Assests/logo.webp"
-            alt="profile_picture"
-          />
-          <h3 className="text-white mt-4">Fintech</h3>
-          <p className="text-[#c0f0fd] text-sm">Finance Application</p>
-          <p className="text-[#c0f0fd] text-sm">Management Categories</p>
+        <div className="mb-8 text-center">
+          <img src={logo} alt="SmartFin logo" className="w-20 h-20 mx-auto rounded-md object-cover" />
+          <h3 className="text-xl font-semibold text-[#c9a84c] mt-3">SmartFin</h3>
+          <p className="text-sm text-gray-300 mt-1">Finance management dashboard</p>
         </div>
-        <ul>
+
+        <ul className="space-y-1">
           <li>
-            <a
-              href="#"
-              className="block py-3 px-7 text-white text-lg border-b border-[#10558d] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item">Dashboard</span>
-            </a>
+            <Link to="/" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
+              <FaHome className="text-[#c9a84c] w-5 h-5" />
+              <span className="font-medium">Dashboard</span>
+            </Link>
           </li>
           <li>
-            <a
-              href="#"
-              className="block py-3 px-7 text-white text-lg border-b border-[#10558d] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item text-center"><a href='/Dashboard-Expenses'>Expenses</a></span>
-            </a>
+            <Link to="/Dashboard-Expenses" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
+              <FaRegChartBar className="text-[#c9a84c] w-5 h-5" />
+              <span className="font-medium">Expenses</span>
+            </Link>
           </li>
           <li>
-            <a
-              href="/income_dashboard"
-              className="block py-3 px-7 text-white text-lg border-b border-[#10558d] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item text-center">Income </span>
-            </a>
+            <Link to="/income_dashboard" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
+              <FaWallet className="text-[#c9a84c] w-5 h-5" />
+              <span className="font-medium">Income</span>
+            </Link>
           </li>
           <li>
-            <a
-              href="/BudgetHome"
-              className="block py-3 px-7 text-white text-lg border-b border-[#10558d] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item text-center">Budget</span>
-            </a>
+            <Link to="/BudgetHome" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
+              <FaPercent className="text-[#c9a84c] w-5 h-5" />
+              <span className="font-medium">Budget</span>
+            </Link>
           </li>
           <li>
-            <a
-              href="/unlock"
-              className="block py-3 px-7 text-white text-lg border-b border-[#41494f] hover:bg-white hover:text-[#0c7db1]"
-            >
-              <span className="icon inline-block w-7 text-[#dee4ec]">
-                <i className="fas fa-home"></i>
-              </span>
-              <span className="item text-center">Fintech AI</span>
-            </a>
+            <Link to="/unlock" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
+              <FaRobot className="text-[#c9a84c] w-5 h-5" />
+              <span className="font-medium">Smart AI</span>
+            </Link>
           </li>
-         
         </ul>
-      </div>
+      </nav>
 
-      {/* Main Content */}
       <div className="flex-1">
-        {/* Top Navbar */}
-        <div className="flex items-center justify-between bg-[#070c21] p-5">
-          {/* Toggle Button */}
+        <header className="flex items-center justify-between bg-[#0F1B3C] p-4 border-b border-gray-800">
           <button
-            onClick={toggleSidebar}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              fontSize: '30px',
-              color: '#fff',
-              cursor: 'pointer',
-              zIndex: 10
-            }}
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            aria-label="Toggle navigation"
+            className="text-white text-2xl p-1 rounded hover:bg-[#0b2742]"
           >
-            ☰ {/* Simple hamburger button using Unicode */}
+            <FaBars />
           </button>
-        </div>
-
-        {/* Content */}
-        
+        </header>
       </div>
     </div>
   );
