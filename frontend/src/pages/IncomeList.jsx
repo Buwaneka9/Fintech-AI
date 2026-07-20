@@ -197,17 +197,17 @@ const IncomeList = () => {
 
         {/* Income List Table */}
         <div className="overflow-x-auto shadow-md rounded-lg">
-          <table className="w-full bg-black bg-opacity-40 border border-gray-200">
-            <thead className="bg-gray-400 text-white">
+          <table className="w-full bg-transparent border border-gray-700 rounded-lg overflow-hidden">
+            <thead className="bg-[#0F1B3C] text-white">
               <tr>
-                {['Income Source', 'Category', 'Type', 'Amount', 'Description', 'Date', 'phone', 'Actions'].map((header) => (
-                  <th key={header} className="py-3 px-4 border-b text-center">{header}</th>
+                {['Income Source', 'Category', 'Type', 'Amount', 'Description', 'Date', 'Phone', 'Actions'].map((header) => (
+                  <th key={header} className="py-3 px-4 border-b text-center text-[#c9a84c] font-semibold">{header}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {filteredIncomes.map((income) => (
-                <tr key={income._id} className="text-center border-b hover:bg-slate-800 transition">
+              {filteredIncomes.map((income, idx) => (
+                <tr key={income._id} className={`text-center border-b transition hover:bg-slate-800 ${idx % 2 === 0 ? 'bg-transparent' : 'bg-slate-900 bg-opacity-20'}`}>
                   {editingRow === income._id ? (
                     <>
 
@@ -308,24 +308,18 @@ const IncomeList = () => {
                     </>
                   ) : (
                     <>
-                      <td className="py-2 px-4 border-b  text-white">{income.incomeSource}</td>
-                      <td className="py-2 px-4 border-b  text-white">{income.incomeCategory}</td>
-                      <td className="py-2 px-4 border-b  text-white">{income.incomeType}</td>
-                      <td className="py-2 px-4 border-b  text-white">Rs:{formatNumbers(income.amount)}</td>
-                      <td className="py-2 px-4 border-b  text-white">{income.description}</td>
-                      <td className="py-2 px-4 border-b  text-white">{new Date(income.date).toLocaleDateString()}</td>
-                      <td className="py-2 px-4 border-b  text-white">{income.phone}</td>
-                      <td className="py-2 px-4 border-b  text-white">
-                        <button
-                          onClick={() => handleEditClick(income._id)}
-                          className="bg-blue-500 text-white p-2 rounded-md mx-2"
-                        >
+                      <td className="py-2 px-4 border-b text-white">{income.incomeSource}</td>
+                      <td className="py-2 px-4 border-b text-white">{income.incomeCategory}</td>
+                      <td className="py-2 px-4 border-b text-white">{income.incomeType}</td>
+                      <td className="py-2 px-4 border-b text-white">Rs:{formatNumbers(income.amount)}</td>
+                      <td className="py-2 px-4 border-b text-white">{income.description}</td>
+                      <td className="py-2 px-4 border-b text-white">{new Date(income.date).toLocaleDateString()}</td>
+                      <td className="py-2 px-4 border-b text-white">{income.phone}</td>
+                      <td className="py-2 px-4 border-b text-white flex items-center justify-center space-x-2">
+                        <button onClick={() => handleEditClick(income._id)} className="text-[#c9a84c] hover:text-[#b69544] p-1">
                           <FaEdit />
                         </button>
-                        <button
-                          onClick={() => handleDelete(income._id)}
-                          className="bg-red-500 text-white p-2 rounded-md mx-2"
-                        >
+                        <button onClick={() => handleDelete(income._id)} className="text-[#ef4444] hover:text-[#f87171] p-1">
                           <FaTrash />
                         </button>
                       </td>
