@@ -9,12 +9,12 @@ import {
 const COLORS = ['#4ADE80', '#60A5FA', '#FBBF24', '#F87171', '#C084FC', '#34D399'];
 
 const data = [
-    { name: 'Housing', value: 1400 },
-    { name: 'Groceries', value: 650 },
-    { name: 'Transport', value: 320 },
-    { name: 'Dining Out', value: 220 },
-    { name: 'Subscriptions', value: 200 },
-    { name: 'Healthcare', value: 210 },
+    { name: 'Software Subscriptions', value: 650 },
+    { name: 'Hardware and Equipment', value: 420 },
+    { name: 'Cloud Services', value: 320 },
+    { name: 'IT Support and Maintenance', value: 260 },
+    { name: 'Internet and Connectivity', value: 180 },
+    { name: 'Cybersecurity', value: 210 },
 ];
 
 const totalBudget = 5000;
