@@ -134,6 +134,12 @@ const UpdateExpenses = () => {
         <option value="Research & Development">Research & Development</option>
         <option value="Sales and Distribution">Sales and Distribution</option>
         <option value="IT and Software">IT and Software</option>
+        <option value="Software Subscriptions">Software Subscriptions</option>
+        <option value="Hardware and Equipment">Hardware and Equipment</option>
+        <option value="Cloud Services">Cloud Services</option>
+        <option value="IT Support and Maintenance">IT Support and Maintenance</option>
+        <option value="Internet and Connectivity">Internet and Connectivity</option>
+        <option value="Cybersecurity">Cybersecurity</option>
         <option value="Entertainment and Hospitality">Entertainment and Hospitality</option>
       </select>
 
