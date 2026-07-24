@@ -3,7 +3,7 @@ import BudgetPanel from '../Components/BudgetPanel';
 //home
 const Home = () => {
   return (
-    <section className="home grid grid-cols-[48%_48%] place-items-center gap-4 overflow-hidden px-8 py-10 min-h-screen" style={{ background: '#0F1B3C' }}>
+    <section className="home grid grid-cols-[48%_48%] place-items-center gap-4 overflow-hidden px-8 py-10 min-h-screen" style={{ background: 'linear-gradient(120deg, #0b1220 0%, #16203b 55%, #1f3b62 100%)' }}>
       <div className="description text-white px-4 flex flex-col items-center justify-center text-center">
         <div className="flex items-center gap-4 mb-3">
           <div className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold text-white" style={{ background: 'linear-gradient(135deg,#34D399,#60A5FA,#C084FC)' }}>
