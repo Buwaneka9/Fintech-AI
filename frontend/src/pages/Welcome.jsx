@@ -11,7 +11,7 @@ const Welcome = () => {
   return (
     <div>
       <SideBar />
-      <div className="h-[1000px] w-full" style={{ background: 'linear-gradient(90deg, #0F1B3C 0%, #081222 100%)' }}>
+      <div className="h-[1000px] w-full" style={{ background: 'linear-gradient(120deg, #0f172a 0%, #172554 52%, #1e3a5f 100%)' }}>
 
 
         <motion.h1
