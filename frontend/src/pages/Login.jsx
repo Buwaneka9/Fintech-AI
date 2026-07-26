@@ -52,7 +52,7 @@ export default function Login() {
           <div className="flex items-center justify-center order-1 md:order-1">
             <div className="w-full max-w-md bg-[#0f1729] border" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
               <div className="p-8">
-                <h3 className="text-2xl font-serif mb-1">Welcome back</h3>
+                <h3 className="text-2xl font-serif mb-1 text-red-500">Welcome back</h3>
                 <div className="text-sm text-white/60 mb-6">Sign in to access your dashboard</div>
 
                 <form onSubmit={handleLogin} className="space-y-4">
