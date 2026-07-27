@@ -85,7 +85,7 @@ export default function Login() {
                     </div>
                     <div className="flex items-center justify-between mt-2 text-xs">
                       <label className="flex items-center gap-2 text-white/70"><input type="checkbox" className="accent-[#4f8ef7]" /> Keep me signed in</label>
-                      <a href="#" className="text-sm text-[#4f8ef7]">Forgot password?</a>
+                      <a href="#" className="text-sm text-[#4f8ef7]">Forgot</a>
                     </div>
                   </div>
 
