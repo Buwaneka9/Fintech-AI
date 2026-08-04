@@ -147,6 +147,7 @@ const ReportExpences = () => {
                   <th className="py-4 px-8 text-left">Amount (Rs)</th>
                   <th className="py-4 px-8 text-left">Transaction Date</th>
                   <th className="py-4 px-8 text-left">Manage</th>
+                  <th className="py-4 px-8 text-left">Manage</th>
                 </tr>
               </thead>
               <tbody>
