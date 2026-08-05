@@ -131,6 +131,7 @@ const AAddExps = () => {
                 <option value="Internet and Connectivity">Internet and Connectivity</option>
                 <option value="Cybersecurity">Cybersecurity</option>
                 <option value="Entertainment and Hospitality">Entertainment and Hospitality</option>
+                <option value="Travel and Logistics">Travel and Logistics</option>
 
               </select>
 
