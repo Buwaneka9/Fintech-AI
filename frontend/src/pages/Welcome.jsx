@@ -21,7 +21,7 @@ const Welcome = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <span className="text-[#c9a84c]">Welcome</span> To <span className="text-[#ffffff]">FinTech</span> Dashboard
+          <span className="text-[#ffffff]">Welcome</span> To <span className="text-[#ffffff]">FinTech</span> Dashboard
         </motion.h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl ml-[250px] mr-[100px] mt-[100px]">
