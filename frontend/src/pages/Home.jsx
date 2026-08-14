@@ -23,7 +23,7 @@ const Home = () => {
             <ion-icon name="arrow-forward-outline"></ion-icon>
           </button>
           <button type="submit" className="btn bg-gradient-to-r from-[#76A73F] via-[#338F76] to-[#7398F2] text-white text-base font-medium px-5 py-2.5 rounded-lg shadow-md hover:bg-gradient-to-l transition-all">
-            <span><a href='/Userregister'>Sign Up</a></span>
+            <span><a href='/Userregister'>Sign Up Here</a></span>
             <ion-icon name="arrow-forward-outline"></ion-icon>
           </button>
         </form>
