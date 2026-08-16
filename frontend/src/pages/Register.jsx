@@ -387,7 +387,7 @@ export default function Register() {
                             disabled={loading}
                             className="mt-2 w-full flex items-center justify-center gap-2 bg-[#e8e0d0] hover:bg-white text-[#0f0f0f] font-semibold text-sm rounded-lg py-3 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                         >
-                            {loading ? <><IconSpinner /> Creating account…</> : "Create account →"}
+                            {loading ? <><IconSpinner /> Creating account with us</> : "Create account →"}
                         </button>
                     </form>
 
