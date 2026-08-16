@@ -42,6 +42,7 @@ const Welcome = () => {
               <div>
                 <h3 className="text-2xl font-bold text-white mt-1">Budget Management</h3>
                 <p className="mt-2 text-sm text-white/70">Track and optimize your spending efficiently.</p>
+                <p className="mt-2 text-sm text-white/70">Monitor and grow your income streams.</p><p className="mt-2 text-sm text-white/70">Monitor and grow your income streams.</p><p className="mt-2 text-sm text-white/70">Monitor and grow your income streams.</p>
               </div>
             </div>
           </motion.div>
