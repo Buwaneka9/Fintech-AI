@@ -341,7 +341,7 @@ const IncomeDashboard = () => {
               <ul>{Object.entries(byCat).map(([c,a])=>(<li key={c} className="py-1 border-b"><span className="font-bold">{c}</span>: Rs.{a.toFixed(2)}</li>))}</ul>
             </div>
             <div className="md:w-1/3">
-              <h4 className="text-xl font-semibold mb-2">Income Sources New</h4>
+              <h4 className="text-xl font-semibold mb-2">Income Sources </h4>
               <ul>{Object.entries(bySource).map(([s,a])=>(<li key={s} className="py-1 border-b"><span className="font-bold">{s}</span>: Rs.{a.toFixed(2)}</li>))}</ul>
             </div>
           </div>
