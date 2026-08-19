@@ -194,7 +194,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
           </div>
 
           <div className="mb-2">
-            <label className="block font-medium text-[#ef4444]">Description Add (optional)</label>
+            <label className="block font-medium text-[#ef4444]">Description Add ddddddd(optional)</label>
             <textarea
               name="description"
               value={formData.description}
