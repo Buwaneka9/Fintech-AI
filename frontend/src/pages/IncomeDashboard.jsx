@@ -333,7 +333,7 @@ const IncomeDashboard = () => {
           <h3 className="text-2xl font-bold text-center text-black mb-4">Income Summary</h3>
           <div className="flex flex-col md:flex-row justify-between">
             <div className="md:w-1/3">
-              <h4 className="text-xl font-semibold mb-2">Income Types</h4>
+              <h4 className="text-xl font-semibold mb-2">Income Typessss</h4>
               <ul>{Object.entries(byType).map(([t,a])=>(<li key={t} className="py-1 border-b"><span className="font-bold">{t}</span>: Rs.{a.toFixed(2)}</li>))}</ul>
             </div>
             <div className="md:w-1/3">
