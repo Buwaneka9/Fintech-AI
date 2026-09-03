@@ -101,7 +101,7 @@ export default function Login() {
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                         </svg>
                       )}
-                      <span>Sign in to dashboardd</span>
+                      <span>Sign in to dashboard</span>
                     </button>
                   </div>
 
