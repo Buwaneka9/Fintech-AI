@@ -50,7 +50,7 @@ const ViewSingleexpense = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-white">
         <div>
-          <p className="text-sm uppercase text-gray-300">Name</p>
+          <p className="text-sm uppercase text-gray-300">Names</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.name}</p>
         </div>
         <div>
