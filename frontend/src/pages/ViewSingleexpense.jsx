@@ -50,11 +50,11 @@ const ViewSingleexpense = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-white">
         <div>
-          <p className="text-sm uppercase text-gray-300">Names</p>
+          <p className="text-sm uppercase text-gray-300">Name</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.name}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Descriptions</p>
+          <p className="text-sm uppercase text-gray-300">Description</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.description}</p>
         </div>
         <div>
@@ -62,7 +62,7 @@ const ViewSingleexpense = () => {
           <p className="text-lg font-semibold text-white mt-1">{expense.category}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Amount</p>
+          <p className="text-sm uppercase text-gray-300">Amounts</p>
           <p className="text-lg font-semibold text-white mt-1">Rs: {formatNumbers(expense.amount)}</p>
         </div>
         <div>
