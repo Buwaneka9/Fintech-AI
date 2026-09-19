@@ -101,7 +101,7 @@ const Welcome = () => {
                 </svg>
               </div>
               <div className="text-center">
-                <h3 className="text-2xl font-bold text-white mt-1">AI Budget Predictions</h3>
+                <h3 className="text-2xl font-bold text-white mt-1">AI Budget Prediction</h3>
                 <p className="mt-2 text-sm text-white/70">Leverage AI to predict and plan your financial future.</p>
               </div>
             </div>
