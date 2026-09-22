@@ -7,7 +7,7 @@ const ExpensesDash = () => {
   return (
     <div className="bg-gradient-to-r from-[#434570] to-[#232439] h-screen w-full">
       <ExepenseSidebar />
-      <h1 className='font-extrabold text-center text-3xl text-white'>Expenses Dashboard</h1>
+      <h1 className='font-extrabold text-center text-3xl text-white'>Expenses Dashboardd</h1>
 
       <div className="flex justify-center items-center space-x-4 mt-10">
 
