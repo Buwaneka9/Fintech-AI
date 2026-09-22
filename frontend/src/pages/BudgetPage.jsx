@@ -133,8 +133,8 @@ const BudgetPage = () => {
                 <th className="px-4 py-2">Notes</th>
                 <th className="px-4 py-2">Start Date</th>
                 <th className="px-4 py-2">Responsible Person</th>
-                <th className="px-4 py-2">Phone</th>
-                <th className="px-4 py-2">Actions</th>
+                <th className="px-4 py-2">Phoneee</th>
+                <th className="px-4 py-2">Actionss</th>
               </tr>
 
 
