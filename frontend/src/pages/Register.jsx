@@ -162,7 +162,7 @@ function SuccessPopup({ name, onNavigate }) {
                         Welcome, <span className="text-[#e8e0d0] font-medium">{name}</span> 🎉
                     </p>
                     <p className="text-white/35 text-xs mb-2">
-                        Your account has been created successfullyyyyyy.
+                        Your account has been created successfully.
                     </p>
                     <p className="text-white/25 text-xs mb-6">
                         Redirecting to sign in…
