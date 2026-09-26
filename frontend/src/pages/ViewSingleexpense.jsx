@@ -62,7 +62,7 @@ const ViewSingleexpense = () => {
           <p className="text-lg font-semibold text-white mt-1">{expense.category}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Amount</p>
+          <p className="text-sm uppercase text-gray-300">Amount56</p>
           <p className="text-lg font-semibold text-white mt-1">Rs: {formatNumbers(expense.amount)}</p>
         </div>
         <div>
