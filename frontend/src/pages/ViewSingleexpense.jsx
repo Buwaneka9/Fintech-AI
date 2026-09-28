@@ -62,15 +62,15 @@ const ViewSingleexpense = () => {
           <p className="text-lg font-semibold text-white mt-1">{expense.category}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Amount56</p>
+          <p className="text-sm uppercase text-gray-300">Amount566</p>
           <p className="text-lg font-semibold text-white mt-1">Rs: {formatNumbers(expense.amount)}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Date</p>
+          <p className="text-sm uppercase text-gray-300">Datee</p>
           <p className="text-lg font-semibold text-white mt-1">{new Date(expense.date).toLocaleDateString()}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Responsible Person</p>
+          <p className="text-sm uppercase text-gray-300">Responsible Personn</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.responsiblePerson}</p>
         </div>
         <div>
