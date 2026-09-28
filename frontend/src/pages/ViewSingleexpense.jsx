@@ -74,11 +74,11 @@ const ViewSingleexpense = () => {
           <p className="text-lg font-semibold text-white mt-1">{expense.responsiblePerson}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Phone</p>
+          <p className="text-sm uppercase text-gray-300">Phonee</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.phone}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Notes</p>
+          <p className="text-sm uppercase text-gray-300">Notess</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.notes}</p>
         </div>
       </div>
