@@ -54,7 +54,7 @@ const ViewSingleexpense = () => {
           <p className="text-lg font-semibold text-white mt-1">{expense.name}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Descriptionn</p>
+          <p className="text-sm uppercase text-gray-300">Description</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.description}</p>
         </div>
         <div>
@@ -66,19 +66,19 @@ const ViewSingleexpense = () => {
           <p className="text-lg font-semibold text-white mt-1">Rs: {formatNumbers(expense.amount)}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Datee</p>
+          <p className="text-sm uppercase text-gray-300">Date</p>
           <p className="text-lg font-semibold text-white mt-1">{new Date(expense.date).toLocaleDateString()}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Responsible Personn</p>
+          <p className="text-sm uppercase text-gray-300">Responsible Person</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.responsiblePerson}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Phonee</p>
+          <p className="text-sm uppercase text-gray-300">Phone</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.phone}</p>
         </div>
         <div>
-          <p className="text-sm uppercase text-gray-300">Notess</p>
+          <p className="text-sm uppercase text-gray-300">Notes</p>
           <p className="text-lg font-semibold text-white mt-1">{expense.notes}</p>
         </div>
       </div>
