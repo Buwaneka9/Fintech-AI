@@ -86,8 +86,8 @@ const ExpensesTable = () => {
                   <th className="py-4 px-8 text-left">Name</th>
                   <th className="py-4 px-8 text-left">Category</th>
                   <th className="py-4 px-8 text-left">Amount(RS)</th>
-                  <th className="py-4 px-8 text-left">Datee</th>
-                  <th className="py-4 px-8 text-left">Actionss</th>
+                  <th className="py-4 px-8 text-left">Date</th>
+                  <th className="py-4 px-8 text-left">Actions</th>
                 </tr>
               </thead>
               <tbody>
