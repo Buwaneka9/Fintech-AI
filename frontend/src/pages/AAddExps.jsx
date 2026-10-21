@@ -120,9 +120,9 @@ const AAddExps = () => {
                 className="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300"
               >
                 <option value="" disabled>Select a category</option>
-                <option value="Marketing and Advertising">Marketing and Advertisinggggg</option>
-                <option value="Research & Development">Research & Developmentttt</option>
-                <option value="Sales and Distribution">Sales and Distributionnnn</option>
+                <option value="Marketing and Advertising">Marketing and Advertising</option>
+                <option value="Research & Development">Research & Development</option>
+                <option value="Sales and Distribution">Sales and Distribution</option>
 
               </select>
 
