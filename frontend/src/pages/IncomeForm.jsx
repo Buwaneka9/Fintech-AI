@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import IncomeSidebar from '../Components/IncomeSidebar';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { createIncome } from '../services/incomeApi';
 
 const IncomeForm = ({ onIncomeAdded = () => { } }) => {
   const [formData, setFormData] = useState({
@@ -63,18 +64,7 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
     const incomeData = { ...formData, amount: Number(formData.amount) };
 
     try {
-      const response = await fetch('http://localhost:5000/api/incomes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(incomeData),
-      });
-
-      if (!response.ok) {
-        const errData = await response.json();
-        throw new Error(errData.message || 'Failed to create income');
-      }
-
-      const newIncome = await response.json();
+      const { data: newIncome } = await createIncome(incomeData);
       onIncomeAdded(newIncome);
 
       // Display toast message on success
@@ -91,8 +81,9 @@ const IncomeForm = ({ onIncomeAdded = () => { } }) => {
         phone: '',
       });
     } catch (err) {
-      setError(err.message);
-      toast.error(err.message);
+      const message = err.response?.data?.message || err.message;
+      setError(message);
+      toast.error(message);
     }
   };
 

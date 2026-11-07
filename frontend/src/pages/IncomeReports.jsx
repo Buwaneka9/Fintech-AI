@@ -6,6 +6,7 @@ import { Pie, Bar } from "react-chartjs-2";
 import html2canvas from "html2canvas";
 import * as XLSX from "xlsx";
 import IncomeSidebar from "../Components/IncomeSidebar";
+import { listIncomes } from "../services/incomeApi";
 import {
   Chart as ChartJS,
   Title,
@@ -29,7 +30,6 @@ ChartJS.register(
 
 const IncomeReports = () => {
   const [incomes, setIncomes] = useState([]);
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
   const pieChartRef = useRef(null);
   const barChartRef = useRef(null);
 
@@ -38,9 +38,8 @@ const IncomeReports = () => {
   }, []);
 
   const fetchIncomes = () => {
-    fetch(`${API_URL}/incomes`)
-      .then((res) => res.json())
-      .then((data) => setIncomes(data))
+    listIncomes()
+      .then(({ data }) => setIncomes(data))
       .catch((err) => console.error("Error fetching incomes:", err));
   };
 

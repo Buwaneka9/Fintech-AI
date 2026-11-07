@@ -8,6 +8,7 @@ import { Chart as ChartJS, Title, Tooltip, Legend, ArcElement, CategoryScale, Li
 import IncomeSidebar from "../Components/IncomeSidebar";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { listIncomes, removeIncome, updateIncome } from "../services/incomeApi";
 
 
 ChartJS.register(Title, Tooltip, Legend, ArcElement, CategoryScale, LinearScale, BarElement);
@@ -17,7 +18,6 @@ const IncomeList = () => {
   const [editedIncome, setEditedIncome] = useState({});
   const [editingRow, setEditingRow] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,9 +25,8 @@ const IncomeList = () => {
   }, []);
 
   const fetchIncomes = () => {
-    fetch(`${API_URL}/incomes`)
-      .then((response) => response.json())
-      .then((data) => {
+    listIncomes()
+      .then(({ data }) => {
         setIncomes(data);
         setEditedIncome(
           data.reduce((acc, income) => {
@@ -45,7 +44,7 @@ const IncomeList = () => {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this income entry?")) {
       try {
-        await fetch(`${API_URL}/incomes/${id}`, { method: "DELETE" });
+        await removeIncome(id);
         setIncomes((prev) => prev.filter((income) => income._id !== id));
       } catch (err) {
         console.error("Error deleting income:", err.message);
@@ -105,13 +104,7 @@ const IncomeList = () => {
 
     const { _id, date, ...payload } = editedIncome[id];
     try {
-      const response = await fetch(`${API_URL}/incomes/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error("Failed to update income");
-      const updatedIncome = await response.json();
+      const { data: updatedIncome } = await updateIncome(id, payload);
       setIncomes((prev) =>
         prev.map((income) => (income._id === id ? updatedIncome : income))
       );

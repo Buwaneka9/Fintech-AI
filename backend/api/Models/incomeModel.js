@@ -2,6 +2,12 @@
 import mongoose from 'mongoose';
 
 const incomeSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    index: true
+  },
   incomeSource: {
     type: String,
     required: true, 
@@ -33,4 +39,3 @@ const incomeSchema = new mongoose.Schema({
 });
 
 export default mongoose.model('Income', incomeSchema);
-

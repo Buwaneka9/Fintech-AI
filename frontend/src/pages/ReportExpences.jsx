@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Loader from '../Components/Loader';
@@ -9,6 +8,7 @@ import { Link } from 'react-router-dom';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { CSVLink } from 'react-csv';
+import { listExpenses, removeExpense } from '../services/expensesApi';
 
 const ReportExpences = () => {
   const [expenses, setExpenses] = useState([]);
@@ -21,7 +21,7 @@ const ReportExpences = () => {
     const fetchExpenses = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get('http://localhost:5000/api/Expenses/getAllExpens');
+        const response = await listExpenses();
         setExpenses(response.data);
         toast.success('Expenses loaded successfully');
       } catch (error) {
@@ -37,7 +37,7 @@ const ReportExpences = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this expense?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/Expenses/deleteExpenses/${id}`);
+        await removeExpense(id);
         setExpenses(expenses.filter(expense => expense._id !== id));
         toast.success('Expense deleted successfully');
       } catch (error) {

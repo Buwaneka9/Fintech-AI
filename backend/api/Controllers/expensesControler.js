@@ -1,4 +1,7 @@
 import Expense from '../Models/Expenses.js';
+import mongoose from 'mongoose';
+
+const editableExpenseFields = ['name', 'description', 'category', 'amount', 'date', 'responsiblePerson', 'phone', 'notes'];
 
 const addExpense = async (req, res) => {
   try {
@@ -20,7 +23,8 @@ const addExpense = async (req, res) => {
       date,
       responsiblePerson,
       phone,
-      notes
+      notes,
+      userId: req.user._id
     });
 
     const savedExpense = await expense.save();
@@ -34,7 +38,22 @@ const addExpense = async (req, res) => {
 const updateExpense = async (req, res) => {
   try {
     const { id } = req.params;
-    const updatedExpense = await Expense.findByIdAndUpdate(id, req.body, { new: true });
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(404).json({ message: 'Expense not found' });
+    }
+
+    const updates = {};
+    for (const field of editableExpenseFields) {
+      if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+        updates[field] = req.body[field];
+      }
+    }
+
+    const updatedExpense = await Expense.findOneAndUpdate(
+      { _id: id, userId: req.user._id },
+      updates,
+      { new: true, runValidators: true }
+    );
 
     if (!updatedExpense) {
       return res.status(404).json({ message: 'Expense not found' });
@@ -50,7 +69,11 @@ const updateExpense = async (req, res) => {
 const getExpenseById = async (req, res) => {
   try {
     const { id } = req.params;
-    const expense = await Expense.findById(id);
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(404).json({ message: 'Expense not found' });
+    }
+
+    const expense = await Expense.findOne({ _id: id, userId: req.user._id });
 
     if (!expense) {
       return res.status(404).json({ message: 'Expense not found' });
@@ -66,7 +89,11 @@ const getExpenseById = async (req, res) => {
 const deleteExpense = async (req, res) => {
   try {
     const { id } = req.params;
-    const deletedExpense = await Expense.findByIdAndDelete(id);
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(404).json({ message: 'Expense not found' });
+    }
+
+    const deletedExpense = await Expense.findOneAndDelete({ _id: id, userId: req.user._id });
 
     if (!deletedExpense) {
       return res.status(404).json({ message: 'Expense not found' });
@@ -83,14 +110,7 @@ const deleteExpense = async (req, res) => {
 const getAllExpenses = async (req, res) => {
   try {
     
-    const expenses = await Expense.find();
-
-    
-    if (!expenses) {
-      return res.status(404).json({ message: 'No expenses found' });
-    }
-
-    
+    const expenses = await Expense.find({ userId: req.user._id });
     res.status(200).json(expenses);
   } catch (error) {
     
@@ -103,6 +123,7 @@ const getAllExpenses = async (req, res) => {
 const getMonthlyExpensesTotal = async (req, res) => {
   try {
     const monthlyTotal = await Expense.aggregate([
+      { $match: { userId: req.user._id } },
       {
         $project: {
           month: { $month: "$date" },  // Extract the month from the date
@@ -132,6 +153,7 @@ const getMonthlyExpensesTotal = async (req, res) => {
 const getCategoryWiseExpenses = async (req, res) => {
   try {
     const categoryExpenses = await Expense.aggregate([
+      { $match: { userId: req.user._id } },
       {
         $group: {
           _id: "$category", 

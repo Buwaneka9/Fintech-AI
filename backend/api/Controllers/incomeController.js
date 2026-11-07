@@ -1,4 +1,5 @@
 import Income from '../Models/incomeModel.js';
+import mongoose from 'mongoose';
 
 // Regular expression for 10-digit phone numbers
 const phoneRegex = /^\d{10}$/;
@@ -6,7 +7,7 @@ const phoneRegex = /^\d{10}$/;
 // Get all income entries
 export const getIncomes = async (req, res) => {
   try {
-    const incomes = await Income.find().sort({ date: -1 });
+    const incomes = await Income.find({ userId: req.user._id }).sort({ date: -1 });
     res.json(incomes);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -16,7 +17,11 @@ export const getIncomes = async (req, res) => {
 // Get a single income entry by ID
 export const getIncomeById = async (req, res) => {
   try {
-    const income = await Income.findById(req.params.id);
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: 'Income not found' });
+    }
+
+    const income = await Income.findOne({ _id: req.params.id, userId: req.user._id });
     if (!income) return res.status(404).json({ message: 'Income not found' });
     res.json(income);
   } catch (error) {
@@ -51,7 +56,8 @@ export const createIncome = async (req, res) => {
       incomeType,
       amount,
       date,
-      phone
+      phone,
+      userId: req.user._id
     });
 
     const savedIncome = await newIncome.save();
@@ -81,10 +87,14 @@ export const updateIncome = async (req, res) => {
       return res.status(400).json({ message: 'Phone number must be exactly 10 digits and contain only numbers' });
     }
 
-    const updatedIncome = await Income.findByIdAndUpdate(
-      req.params.id,
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: 'Income not found' });
+    }
+
+    const updatedIncome = await Income.findOneAndUpdate(
+      { _id: req.params.id, userId: req.user._id },
       { incomeSource, description, incomeCategory, incomeType, amount, phone },
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!updatedIncome) return res.status(404).json({ message: 'Income not found' });
@@ -97,7 +107,14 @@ export const updateIncome = async (req, res) => {
 // Delete an income entry
 export const deleteIncome = async (req, res) => {
   try {
-    const deletedIncome = await Income.findByIdAndDelete(req.params.id);
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: 'Income not found' });
+    }
+
+    const deletedIncome = await Income.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.user._id
+    });
     if (!deletedIncome) return res.status(404).json({ message: 'Income not found' });
     res.json({ message: 'Income deleted successfully' });
   } catch (error) {

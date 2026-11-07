@@ -1,29 +1,33 @@
 import Budget from "../Models/Budget.js";
 
 
-const createBudget = async (budgetData) => {
-  const budget = new Budget(budgetData);
+const createBudget = async (budgetData, userId) => {
+  const budget = new Budget({ ...budgetData, userId });
   return await budget.save();
 };
 
 
-const getAllBudgets = async () => {
-  return await Budget.find();
+const getAllBudgets = async (userId) => {
+  return await Budget.find({ userId });
 };
 
 
-const getBudgetById = async (id) => {
-  return await Budget.findById(id);
+const getBudgetById = async (id, userId) => {
+  return await Budget.findOne({ _id: id, userId });
 };
 
 // Update a budget by ID
-const updateBudget = async (id, updateData) => {
-  return await Budget.findByIdAndUpdate(id, updateData, { new: true });
+const updateBudget = async (id, updateData, userId) => {
+  return await Budget.findOneAndUpdate(
+    { _id: id, userId },
+    updateData,
+    { new: true, runValidators: true }
+  );
 };
 
 // Delete a budget by ID
-const deleteBudget = async (id) => {
-  return await Budget.findByIdAndDelete(id);
+const deleteBudget = async (id, userId) => {
+  return await Budget.findOneAndDelete({ _id: id, userId });
 };
 
 // Export as an object (Default Export)

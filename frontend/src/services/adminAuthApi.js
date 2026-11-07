@@ -1,0 +1,25 @@
+import axios from "axios";
+import { clearSession, getToken } from "../utils/auth";
+
+const userApi = axios.create({
+  baseURL: `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/users`,
+});
+
+userApi.interceptors.request.use((config) => {
+  const token = getToken();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+userApi.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      clearSession();
+      window.location.href = "/Login";
+    }
+    return Promise.reject(error);
+  }
+);
+
+export const getCurrentUser = () => userApi.get("/me").then((response) => response.data.user);

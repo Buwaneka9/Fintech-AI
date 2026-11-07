@@ -2,8 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const REGISTER_URL = "http://localhost:5000/api/users/register";
+const ADMIN_REGISTER_URL = "http://localhost:5000/api/users/register-admin";
 
-function validate({ name, email, password }) {
+function validate({ name, email, password, invitationCode }, accountType) {
     const errors = {};
     if (!name.trim()) errors.name = "Name is required.";
     if (!email.trim()) errors.email = "Email is required.";
@@ -12,6 +13,8 @@ function validate({ name, email, password }) {
     if (!password) errors.password = "Password is required.";
     else if (password.length < 8)
         errors.password = "Must be at least 8 characters.";
+    if (accountType === "admin" && !invitationCode.trim())
+        errors.invitationCode = "An administrator invitation code is required.";
     return errors;
 }
 
@@ -226,7 +229,9 @@ function Field({ id, label, type, value, placeholder, error, onChange, showToggl
 export default function Register() {
     const navigate = useNavigate();
 
-    const [form, setForm] = useState({ name: "", email: "", password: "" });
+    const [form, setForm] = useState({ name: "", email: "", password: "", invitationCode: "" });
+    const [accountType, setAccountType] = useState("");
+    const [step, setStep] = useState("accountType");
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [apiError, setApiError] = useState("");
@@ -243,27 +248,28 @@ export default function Register() {
 
     async function handleRegister(e) {
         e.preventDefault();
-        const errs = validate(form);
+        const errs = validate(form, accountType);
         if (Object.keys(errs).length) { setErrors(errs); return; }
 
         setLoading(true);
         setApiError("");
 
         try {
-            const res = await fetch(REGISTER_URL, {
+            const res = await fetch(accountType === "admin" ? ADMIN_REGISTER_URL : REGISTER_URL, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     name: form.name.trim(),
                     email: form.email.trim(),
                     password: form.password,
+                    ...(accountType === "admin" ? { invitationCode: form.invitationCode } : {}),
                 }),
             });
             const data = await res.json();
 
             if (res.ok) {
                 setRegisteredName(form.name.trim());
-                setForm({ name: "", email: "", password: "" });
+                setForm({ name: "", email: "", password: "", invitationCode: "" });
                 setShowPopup(true);
                 // Auto-navigate to /Login after 3 seconds
                 setTimeout(() => navigate("/Login"), 3000);
@@ -331,7 +337,7 @@ export default function Register() {
 
                 {/* Card */}
                 <div
-                    className="relative z-10 w-full max-w-sm rounded-2xl p-8"
+                    className={`relative z-10 w-full ${step === "accountType" ? "max-w-2xl" : "max-w-sm"} rounded-2xl p-8 transition-[max-width] duration-300`}
                     style={{
                         background: "rgba(255,255,255,0.04)",
                         backdropFilter: "blur(20px)",
@@ -349,7 +355,9 @@ export default function Register() {
                         >
                             Create account
                         </h1>
-                        <p className="text-sm text-white/35 mt-2">Join the community today</p>
+                        <p className="text-sm text-white/35 mt-2">
+                            {step === "accountType" ? "Choose your account type to continue" : "Complete your account details"}
+                        </p>
                     </div>
 
                     {/* API Error */}
@@ -359,6 +367,76 @@ export default function Register() {
                         </div>
                     )}
 
+                    {step === "accountType" ? (
+                        <div>
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" role="group" aria-label="Account type">
+                                <button
+                                    type="button"
+                                    aria-pressed={accountType === "user"}
+                                    onClick={() => { setAccountType("user"); setApiError(""); }}
+                                    className={`rounded-xl border p-5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#c9a84c]/70 ${
+                                        accountType === "user"
+                                            ? "border-[#c9a84c] bg-[#c9a84c]/10 shadow-[0_0_24px_rgba(201,168,76,0.12)] scale-[1.02]"
+                                            : "border-white/10 bg-white/[0.02]"
+                                    }`}
+                                >
+                                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[#c9a84c]/15 text-[#c9a84c]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+                                        </svg>
+                                    </div>
+                                    <h2 className="text-lg font-semibold text-[#e8e0d0]">User Account</h2>
+                                    <p className="mt-2 text-sm leading-relaxed text-white/55">
+                                        Manage personal expenses, income, budgets and financial activities.
+                                    </p>
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-pressed={accountType === "admin"}
+                                    onClick={() => { setAccountType("admin"); setApiError(""); }}
+                                    className={`rounded-xl border p-5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#c9a84c]/70 ${
+                                        accountType === "admin"
+                                            ? "border-[#c9a84c] bg-[#c9a84c]/10 shadow-[0_0_24px_rgba(201,168,76,0.12)] scale-[1.02]"
+                                            : "border-white/10 bg-white/[0.02]"
+                                    }`}
+                                >
+                                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[#c9a84c]/15 text-[#c9a84c]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 2 4 5v6c0 5.25 3.4 9.91 8 11 4.6-1.09 8-5.75 8-11V5l-8-3Zm0 4 4 1.5V11c0 3.37-1.9 6.46-4 7.6-2.1-1.14-4-4.23-4-7.6V7.5L12 6Z" />
+                                        </svg>
+                                    </div>
+                                    <h2 className="text-lg font-semibold text-[#e8e0d0]">Administrator Account</h2>
+                                    <p className="mt-2 text-sm leading-relaxed text-white/55">
+                                        Manage authorized users and administrative operations.
+                                    </p>
+                                    <p className="mt-3 text-xs font-medium text-[#c9a84c]">
+                                        Requires a valid administrator invitation code.
+                                    </p>
+                                </button>
+                            </div>
+                            <button
+                                type="button"
+                                disabled={!accountType}
+                                onClick={() => { setStep("details"); setApiError(""); }}
+                                className="mt-6 w-full rounded-lg bg-[#c9a84c] py-3 text-sm font-semibold text-[#0f0f0f] transition-all duration-200 hover:bg-[#e8c96f] disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                                Continue →
+                            </button>
+                        </div>
+                    ) : (
+                    <>
+                    <button
+                        type="button"
+                        onClick={() => { setStep("accountType"); setApiError(""); }}
+                        className="mb-4 text-sm text-[#c9a84c] transition-colors hover:text-[#e8c96f]"
+                    >
+                        ← Change account type
+                    </button>
+                    <div className="mb-4 rounded-lg border border-[#c9a84c]/20 bg-[#c9a84c]/5 px-4 py-3 text-sm text-[#e8e0d0]/75">
+                        Registering as <span className="font-semibold text-[#c9a84c]">
+                            {accountType === "admin" ? "Administrator" : "User"}
+                        </span>
+                    </div>
                     {/* Form */}
                     <form onSubmit={handleRegister} className="flex flex-col gap-4" noValidate>
                         <Field
@@ -382,6 +460,14 @@ export default function Register() {
                             showPass={showPass}
                             onTogglePass={() => setShowPass(p => !p)}
                         />
+                        {accountType === "admin" && (
+                            <Field
+                                id="invitationCode" label="Administrator invitation code" type="text"
+                                value={form.invitationCode} placeholder="Paste your one-time invitation code"
+                                error={errors.invitationCode}
+                                onChange={handleChange}
+                            />
+                        )}
                         <button
                             type="submit"
                             disabled={loading}
@@ -390,6 +476,8 @@ export default function Register() {
                             {loading ? <><IconSpinner /> Creating account</> : "Create account →"}
                         </button>
                     </form>
+                    </>
+                    )}
 
                     {/* Footer */}
                     <p className="text-center text-xs text-white/20 mt-6">

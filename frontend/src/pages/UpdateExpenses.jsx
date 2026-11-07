@@ -2,10 +2,10 @@ import { confirmAlert } from 'react-confirm-alert';
 import 'react-confirm-alert/src/react-confirm-alert.css';
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import axios from 'axios';
 import ExepenseSidebar from '../Components/ExepenseSidebar';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { readExpense, updateExpense } from '../services/expensesApi';
 
 const UpdateExpenses = () => {
   const { id } = useParams();
@@ -23,7 +23,7 @@ const UpdateExpenses = () => {
   useEffect(() => {
     const fetchExpense = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/Expenses/getsingleExpenses/${id}`);
+        const response = await readExpense(id);
         const expenseData = response.data;
 
         if (expenseData.date) {
@@ -81,7 +81,7 @@ const UpdateExpenses = () => {
 
   const handleSubmit = async () => {
     try {
-      const response = await axios.put(`http://localhost:5000/api/Expenses/expensesUpddate/${id}`, formdata);
+      const response = await updateExpense(id, formdata);
       console.log(response.data);
       toast.success('Expense updated successfully');
     } catch (error) {

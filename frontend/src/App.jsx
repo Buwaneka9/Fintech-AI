@@ -21,9 +21,13 @@ import Ai from "./pages/ai/ai.jsx";
 import Ui from "./pages/ai/unlock.jsx";
 import Register from "./pages/Register.jsx";
 
-
-
-
+import { ProtectedRoute, AdminRoute } from "./Components/RouteGuards.jsx";
+import AdminLayout from "./pages/admin/AdminLayout.jsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
+import AdminUsers from "./pages/admin/AdminUsers.jsx";
+import AdminManagement from "./pages/admin/AdminManagement.jsx";
+import AdminReports from "./pages/admin/AdminReports.jsx";
+import AdminUnavailable from "./pages/admin/AdminUnavailable.jsx";
 
 
 export default function App() {
@@ -32,43 +36,70 @@ export default function App() {
 
       <Routes>
 
-        {/* Expenses routes............................................................................................................ */}
+        {/* Public pages */}
         <Route path="/" element={<Home />}></Route>
         <Route path="/Login" element={<Login />}></Route>
-        <Route path="/Dashboard" element={<Welcome />}></Route>
-        <Route path="/Dashboard-Expenses" element={<ExpensesDash />}></Route>
-        <Route path="/Add-Expenses" element={<AAddExps />}></Route>
-        <Route path="/Get-all-Expens" element={<ExpensesTable />}></Route>
-        <Route path="/updateexpenses/:id" element={<UpdateExpenses />}></Route>
-        <Route path="/single-expence/:id" element={<ViewSingleexpense />}></Route>
-        <Route path="/reportExpences" element={<ReportExpences />}></Route>
         <Route path="/Userregister" element={<Register />}></Route>
-        {/* Budget Routes................................................................................................................ */}
 
-        <Route element={<BudgetPage />} path="/BudgetHome" />
-        <Route element={<CreateBudget />} path="/create-budget" />
-        <Route element={<UpdateBudget />} path="/edit-budget/:id" />
+        {/* USER PART: any logged-in user (admins too)............................................................ */}
+        <Route element={<ProtectedRoute />}>
 
+          {/* Expenses routes............................................................................................................ */}
+          <Route path="/Dashboard" element={<Welcome />}></Route>
+          <Route path="/Dashboard-Expenses" element={<ExpensesDash />}></Route>
+          <Route path="/Add-Expenses" element={<AAddExps />}></Route>
+          <Route path="/Get-all-Expens" element={<ExpensesTable />}></Route>
+          <Route path="/updateexpenses/:id" element={<UpdateExpenses />}></Route>
+          <Route path="/single-expence/:id" element={<ViewSingleexpense />}></Route>
+          <Route path="/reportExpences" element={<ReportExpences />}></Route>
 
-        {/* Income Routes................................................................................................................. */}
-        <Route path="/income_list" element={<IncomeList />}></Route>
-        <Route path="/income_form" element={<IncomeForm />}></Route>
-        <Route path="/income_dashboard" element={<IncomeDashboard />}></Route>
-        <Route path="/income_reports" element={<IncomeReports />}></Route>
+          {/* Budget Routes................................................................................................................ */}
+          <Route element={<BudgetPage />} path="/BudgetHome" />
+          <Route element={<CreateBudget />} path="/create-budget" />
+          <Route element={<UpdateBudget />} path="/edit-budget/:id" />
 
+          {/* Income Routes................................................................................................................. */}
+          <Route path="/income_list" element={<IncomeList />}></Route>
+          <Route path="/income_form" element={<IncomeForm />}></Route>
+          <Route path="/income_dashboard" element={<IncomeDashboard />}></Route>
+          <Route path="/income_reports" element={<IncomeReports />}></Route>
 
+          {/* AI */}
+          <Route path="/ai" element={<Ai />}></Route>
+          <Route path="/unlock" element={<Ui />}></Route>
 
+        </Route>
 
-
-        <Route path="/ai" element={<Ai />}></Route>
-        <Route path="/unlock" element={<Ui />}></Route>
-
-
-
-
-
-
-
+        {/* ADMIN PART: admins only....................................................................................... */}
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="users" element={<AdminUsers />} />
+            <Route path="reports" element={<AdminReports />} />
+            <Route path="categories" element={
+              <AdminUnavailable
+                title="Category management"
+                description="Categories are currently stored as values on individual financial records. The backend does not provide shared category listing or category create, edit, and delete endpoints."
+                endpoint="GET/POST/PATCH/DELETE /api/admin/categories"
+              />
+            } />
+            <Route path="management" element={<AdminManagement />} />
+            <Route path="activity" element={
+              <AdminUnavailable
+                title="Security & activity logs"
+                description="The backend records administrator audit events, but does not expose a protected endpoint to list them. Login activity is not currently recorded as an event stream."
+                endpoint="GET /api/admin/audit-logs"
+              />
+            } />
+            <Route path="settings" element={
+              <AdminUnavailable
+                title="Settings"
+                description="No administrator settings API is currently provided. System-wide settings are not editable from this page."
+                endpoint="GET/PATCH /api/admin/settings"
+              />
+            } />
+          </Route>
+        </Route>
 
       </Routes>
 

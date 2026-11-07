@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Loader from '../Components/Loader';
 import ExepenseSidebar from '../Components/ExepenseSidebar';
 import { FaEdit, FaEye, FaTrash } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import { listExpenses, removeExpense } from '../services/expensesApi';
 
 const ExpensesTable = () => {
   const [expenses, setExpenses] = useState([]);
@@ -18,7 +18,7 @@ const ExpensesTable = () => {
     const fetchExpenses = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get('http://localhost:5000/api/Expenses/getAllExpens');
+        const response = await listExpenses();
         setExpenses(response.data);
         toast.success('Expenses loaded successfully');
       } catch (error) {
@@ -34,7 +34,7 @@ const ExpensesTable = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this expense?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/Expenses/deleteExpenses/${id}`);
+        await removeExpense(id);
         setExpenses(expenses.filter(expense => expense._id !== id));
         toast.success('Expense deleted successfully');
       } catch (error) {

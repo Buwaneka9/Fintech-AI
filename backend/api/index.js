@@ -5,6 +5,7 @@ import ExpensesRoute from './Route/ExpensesRoute.js';
 import budgetRoutes from './Route/budgetRoutes.js';
 import incomeRoutes from './Route/incomeRoutes.js';
 import userRoutes from './Route/UserRoute.js';
+import adminRoutes from './Route/adminRoutes.js';
 import cors from 'cors';
 
 
@@ -22,7 +23,7 @@ const app = express();
 
 app.use(cors());
 
-app.use(express.json());
+app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
 //route middleware
@@ -31,6 +32,7 @@ app.use("/api/Expenses",ExpensesRoute);
 app.use("/api/budgets", budgetRoutes);
 app.use('/api/incomes', incomeRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/admin', adminRoutes);
 
 
 

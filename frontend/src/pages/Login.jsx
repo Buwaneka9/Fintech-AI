@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { saveSession } from "../utils/auth";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -31,9 +32,10 @@ export default function Login() {
         email,
         password,
       });
-      localStorage.setItem("token", response.data.token);
+      saveSession(response.data.token);
       setLoading(false);
-      navigate("/Dashboard");
+      // Admins go to the admin panel, normal users to their dashboard.
+      navigate(response.data.role === "admin" ? "/admin" : "/Dashboard");
     } catch (err) {
       setLoading(false);
       toast.error(err.response?.data?.message || "Login failed! Please try again.", {

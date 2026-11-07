@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import SideBar from '../../Components/SideBar';
+import { listExpenses } from '../../services/expensesApi';
 
 
 const Ai = () => {
@@ -23,7 +23,7 @@ const Ai = () => {
     const fetchExpenses = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get('http://localhost:5000/api/Expenses/getAllExpens');
+        const response = await listExpenses();
         setExpenses(response.data);
         toast.success('Expenses loaded successfully');
       } catch (error) {

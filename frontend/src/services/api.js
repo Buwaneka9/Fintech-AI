@@ -1,9 +1,33 @@
 import axios from "axios";
+import { clearSession, getToken } from "../utils/auth";
+
+const budgetApi = axios.create({
+  baseURL: `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/budgets`,
+});
+
+budgetApi.interceptors.request.use((config) => {
+  const token = getToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+budgetApi.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      clearSession();
+      window.location.href = "/Login";
+    }
+    return Promise.reject(error);
+  }
+);
 
 // Create a new budget
 export const createBudget = async (budgetData) => {
   try {
-    const response = await axios.post('http://localhost:5000/api/budgets/', budgetData);
+    const response = await budgetApi.post("/", budgetData);
     return response.data;
   } catch (error) {
     console.error("Error creating budget:", error);
@@ -14,7 +38,7 @@ export const createBudget = async (budgetData) => {
 // Get all budgets
 export const getAllBudgets = async () => {
   try {
-    const response = await axios.get('http://localhost:5000/api/budgets/');
+    const response = await budgetApi.get("/");
     return response.data;
   } catch (error) {
     console.error("Error fetching budgets:", error);
@@ -25,7 +49,7 @@ export const getAllBudgets = async () => {
 // Get a budget by ID
 export const getBudgetById = async (id) => {
   try {
-    const response = await axios.get(`${'http://localhost:5000/api/budgets'}/${id}`);
+    const response = await budgetApi.get(`/${id}`);
     return response.data;
   } catch (error) {
     console.error("Error fetching budget:", error);
@@ -36,7 +60,7 @@ export const getBudgetById = async (id) => {
 // Update a budget by ID
 export const updateBudget = async (id, updateData) => {
   try {
-    const response = await axios.put(`${'http://localhost:5000/api/budgets'}/${id}`, updateData);
+    const response = await budgetApi.put(`/${id}`, updateData);
     return response.data;
   } catch (error) {
     console.error("Error updating budget:", error);
@@ -47,7 +71,7 @@ export const updateBudget = async (id, updateData) => {
 // Delete a budget by ID
 export const deleteBudget = async (id) => {
   try {
-    const response = await axios.delete(`${'http://localhost:5000/api/budgets'}/${id}`);
+    const response = await budgetApi.delete(`/${id}`);
     return response.data;
   } catch (error) {
     console.error("Error deleting budget:", error);

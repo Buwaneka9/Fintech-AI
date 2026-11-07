@@ -1,6 +1,12 @@
 import mongoose from 'mongoose';
 
 const budgetSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    index: true
+  },
   amount: { type: Number, required: true },
   category: { type: String, required: true },
   notes: { type: String, default: "" },

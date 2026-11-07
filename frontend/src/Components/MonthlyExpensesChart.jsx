@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { getMonthlyExpenseTotals } from "../services/expensesApi";
 
 const MonthlyExpensesChart = () => {
   const [data, setData] = useState([]);
@@ -8,7 +8,7 @@ const MonthlyExpensesChart = () => {
   useEffect(() => {
     const fetchExpenses = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/Expenses/getMonthlyExe"); 
+        const response = await getMonthlyExpenseTotals();
         const formattedData = response.data.map(item => ({
           month: `${item._id.year}-${String(item._id.month).padStart(2, "0")}`, 
           totalAmount: item.totalAmount

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom'; 
-import axios from 'axios';
 
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import ExepenseSidebar from '../Components/ExepenseSidebar';
+import { readExpense } from '../services/expensesApi';
 
 const ViewSingleexpense = () => {
   const { id } = useParams(); 
@@ -15,7 +15,7 @@ const ViewSingleexpense = () => {
   useEffect(() => {
     const fetchExpense = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/Expenses/getsingleExpenses/${id}`);
+        const response = await readExpense(id);
         setExpense(response.data);
       } catch (error) {
         console.error('Error fetching expense:', error);

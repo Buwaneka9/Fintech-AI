@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import ExepenseSidebar from '../Components/ExepenseSidebar';
-import axios from 'axios';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { createExpense } from '../services/expensesApi';
 
 
 const AAddExps = () => {
@@ -56,7 +56,7 @@ const AAddExps = () => {
     }
 
     try {
-      const response = await axios.post('http://localhost:5000/api/Expenses/createExpenses', formdata);
+      const response = await createExpense(formdata);
       console.log(response.data);
       toast.success('Expense record submitted successfully.');
       setFormdata({

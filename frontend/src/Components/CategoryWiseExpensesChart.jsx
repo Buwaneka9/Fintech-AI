@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
-import axios from "axios";
+import { getCategoryExpenseTotals } from "../services/expensesApi";
 
 const CategoryWiseExpensesChart = () => {
   const [data, setData] = useState([]);
@@ -8,7 +8,7 @@ const CategoryWiseExpensesChart = () => {
   useEffect(() => {
     const fetchCategoryExpenses = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/Expenses/getCategoryWise");
+        const response = await getCategoryExpenseTotals();
         const formattedData = response.data.map((item) => ({
           name: item._id,
           value: item.totalAmount,
