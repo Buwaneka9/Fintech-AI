@@ -178,7 +178,7 @@ const Ai = () => {
 
 
   return (
-    <div>
+    <div className="fin-sidebar-page">
        <SideBar/>
     <div className="bg-gradient-to-r from-[#434570] to-[#232439] h-screen w-full flex justify-center items-center p-4">
       

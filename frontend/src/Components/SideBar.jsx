@@ -1,22 +1,66 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { FaHome, FaRegChartBar, FaWallet, FaPercent, FaRobot, FaBars, FaUserShield, FaSignOutAlt } from 'react-icons/fa';
+import { NavLink, useNavigate } from 'react-router-dom';
+import {
+  FiBarChart2,
+  FiBriefcase,
+  FiChevronLeft,
+  FiChevronRight,
+  FiCreditCard,
+  FiHome,
+  FiLogOut,
+  FiMenu,
+  FiPercent,
+  FiUser,
+  FiX,
+  FiZap,
+} from 'react-icons/fi';
 import { isAdmin, clearSession } from '../utils/auth';
 import { getCurrentUser, saveProfileImage } from '../services/profileApi';
+import '../dashboard.css';
 
 const MAX_PROFILE_IMAGE_SIZE = 1024 * 1024;
 
-const SideBar = () => {
+const navigation = [
+  { to: '/Dashboard', label: 'Dashboard', icon: FiHome },
+  { to: '/Dashboard-Expenses', label: 'Expenses', icon: FiBarChart2 },
+  { to: '/income_dashboard', label: 'Income', icon: FiCreditCard },
+  { to: '/BudgetHome', label: 'Budget', icon: FiPercent },
+  { to: '/unlock', label: 'Smart AI', icon: FiZap },
+];
+
+const SideBar = ({ onCollapsedChange, profile: profileProp, loadProfile = true }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [profile, setProfile] = useState(null);
   const [profileImage, setProfileImage] = useState('');
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (!loadProfile) return undefined;
+    let active = true;
     getCurrentUser()
-      .then((user) => setProfileImage(user.profileImage || ''))
-      .catch((error) => console.error('Error fetching profile image:', error));
-  }, []);
+      .then((user) => {
+        if (!active) return;
+        setProfile(user);
+        setProfileImage(user.profileImage || '');
+      })
+      .catch((error) => console.error('Error fetching current user:', error));
+
+    return () => {
+      active = false;
+    };
+  }, [loadProfile]);
+
+  useEffect(() => {
+    if (!profileProp) return;
+    setProfile(profileProp);
+    setProfileImage(profileProp.profileImage || '');
+  }, [profileProp]);
+
+  useEffect(() => {
+    onCollapsedChange?.(isCollapsed);
+  }, [isCollapsed, onCollapsedChange]);
 
   const handleLogout = () => {
     clearSession();
@@ -47,6 +91,7 @@ const SideBar = () => {
       try {
         const user = await saveProfileImage(reader.result);
         setProfileImage(user.profileImage || '');
+        setProfile(user);
       } catch (error) {
         window.alert(error.response?.data?.message || 'Could not save your profile photo.');
       }
@@ -55,101 +100,126 @@ const SideBar = () => {
     reader.readAsDataURL(file);
   };
 
+  const closeMobileMenu = () => setMobileOpen(false);
+
   return (
-    <div className={`flex ${isCollapsed ? 'ml-0' : 'ml-[225px]'} transition-all`}>
-      <nav
-        className={`fixed top-0 left-0 w-[225px] h-full bg-[#0F1B3C] p-5 transition-all ${isCollapsed ? 'left-[-225px]' : 'left-0'}`}
-        aria-label="Main navigation"
-      >
-        <div className="mb-8 text-center">
+    <>
+      {mobileOpen && (
+        <button
+          type="button"
+          className="fin-sidebar-backdrop"
+          aria-label="Close navigation"
+          onClick={closeMobileMenu}
+        />
+      )}
+      <aside className={`fin-sidebar${isCollapsed ? ' fin-sidebar-collapsed' : ''}${mobileOpen ? ' fin-sidebar-mobile-open' : ''}`} aria-label="Dashboard sidebar">
+        <div className="fin-sidebar-brand">
+          <span className="fin-sidebar-logo" aria-hidden="true"><FiTrendingLogo /></span>
+          {!isCollapsed && <span className="fin-sidebar-brand-name">Fintech<span>AI</span></span>}
+        </div>
+
+        <div className="fin-sidebar-profile">
           <button
             type="button"
+            className="fin-profile-photo-button"
             onClick={() => fileInputRef.current?.click()}
-            className="mx-auto block h-20 w-20 cursor-pointer rounded-md focus:outline-none focus:ring-2 focus:ring-[#c9a84c]"
             title="Add or change profile photo"
             aria-label="Add or change profile photo"
           >
             {profileImage ? (
-              <img src={profileImage} alt="Your profile photo" className="h-20 w-20 rounded-md object-cover" />
+              <img src={profileImage} alt="Your profile" className="fin-profile-photo" />
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-md bg-[#172554] text-[#c9a84c]" aria-label="Default user avatar">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
-                </svg>
-              </div>
+              <span className="fin-profile-placeholder" aria-hidden="true"><FiUser /></span>
             )}
             <input
               ref={fileInputRef}
               type="file"
               accept="image/png,image/jpeg,image/webp"
               onChange={handleProfileImageChange}
-              className="sr-only"
+              className="fin-sr-only"
               aria-label="Choose profile photo"
             />
           </button>
+          {!isCollapsed && (
+            <div className="fin-profile-copy">
+              <strong>{profile?.name || 'Your account'}</strong>
+              <span>Personal account</span>
+            </div>
+          )}
         </div>
 
-        <ul className="space-y-1">
-          <li>
-            <Link to="/" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
-              <FaHome className="text-[#c9a84c] w-5 h-5" />
-              <span className="font-medium">Dashboard</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/Dashboard-Expenses" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
-              <FaRegChartBar className="text-[#c9a84c] w-5 h-5" />
-              <span className="font-medium">Expenses</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/income_dashboard" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
-              <FaWallet className="text-[#c9a84c] w-5 h-5" />
-              <span className="font-medium">Income</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/BudgetHome" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
-              <FaPercent className="text-[#c9a84c] w-5 h-5" />
-              <span className="font-medium">Budget</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/unlock" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
-              <FaRobot className="text-[#c9a84c] w-5 h-5" />
-              <span className="font-medium">Smart AI</span>
-            </Link>
-          </li>
+        <span className="fin-sidebar-section-label">{!isCollapsed && 'MENU'}</span>
+        <nav className="fin-sidebar-nav" aria-label="Main navigation">
+          {navigation.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/Dashboard'}
+              onClick={closeMobileMenu}
+              title={isCollapsed ? label : undefined}
+              className={({ isActive }) => `fin-sidebar-link${isActive ? ' fin-sidebar-link-active' : ''}`}
+            >
+              <Icon aria-hidden="true" />
+              {!isCollapsed && <span>{label}</span>}
+              {!isCollapsed && <span className="fin-sidebar-active-mark" />}
+            </NavLink>
+          ))}
           {isAdmin() && (
-            <li>
-              <Link to="/admin" className="flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
-                <FaUserShield className="text-[#c9a84c] w-5 h-5" />
-                <span className="font-medium">Admin Panel</span>
-              </Link>
-            </li>
+            <NavLink
+              to="/admin"
+              onClick={closeMobileMenu}
+              title={isCollapsed ? 'Admin Panel' : undefined}
+              className={({ isActive }) => `fin-sidebar-link${isActive ? ' fin-sidebar-link-active' : ''}`}
+            >
+              <FiBriefcase aria-hidden="true" />
+              {!isCollapsed && <span>Admin Panel</span>}
+              {!isCollapsed && <span className="fin-sidebar-active-mark" />}
+            </NavLink>
           )}
-          <li>
-            <button onClick={handleLogout} className="w-full flex items-center gap-3 py-3 px-4 rounded-md text-gray-100 hover:bg-[#0b2742]">
-              <FaSignOutAlt className="text-[#c9a84c] w-5 h-5" />
-              <span className="font-medium">Log out</span>
-            </button>
-          </li>
-        </ul>
-      </nav>
+        </nav>
 
-      <div className="flex-1">
-        <header className="flex items-center justify-between bg-[#0F1B3C] p-4 border-b border-gray-800">
-          <button
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            aria-label="Toggle navigation"
-            className="text-white text-2xl p-1 rounded hover:bg-[#0b2742]"
-          >
-            <FaBars />
+        <div className="fin-sidebar-bottom">
+          <button type="button" className="fin-sidebar-link fin-sidebar-logout" onClick={handleLogout} title={isCollapsed ? 'Log out' : undefined}>
+            <FiLogOut aria-hidden="true" />
+            {!isCollapsed && <span>Log out</span>}
           </button>
-        </header>
-      </div>
-    </div>
+          <button
+            type="button"
+            className="fin-sidebar-collapse"
+            onClick={() => setIsCollapsed((collapsed) => !collapsed)}
+            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {isCollapsed ? <FiChevronRight /> : <><FiChevronLeft /><span>Collapse menu</span></>}
+          </button>
+        </div>
+      </aside>
+
+      <header className={`fin-app-topbar${isCollapsed ? ' fin-app-topbar-collapsed' : ''}`}>
+        <button
+          type="button"
+          className="fin-mobile-menu-button"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((open) => {
+            if (!open) setIsCollapsed(false);
+            return !open;
+          })}
+        >
+          {mobileOpen ? <FiX /> : <FiMenu />}
+        </button>
+        <div className="fin-topbar-brand">Fintech<span>AI</span></div>
+        <div className="fin-topbar-date">
+          <span className="fin-topbar-status" />
+          Your finances, at a glance
+        </div>
+      </header>
+    </>
   );
 };
+
+function FiTrendingLogo() {
+  return <FiBarChart2 aria-hidden="true" />;
+}
 
 export default SideBar;
