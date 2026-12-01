@@ -366,7 +366,7 @@ const Welcome = () => {
             <div className="dashboard-analytics-grid">
               <article className="dashboard-panel dashboard-trend-panel">
                 <div className="dashboard-panel-heading">
-                  <div><h2>Income vs. expenses</h2><p>Your last six months</p></div>
+                  <div><h2>Income vs. expenses</h2><p>Your last six monthssss</p></div>
                   <span className="dashboard-panel-icon"><FiBarChart2 aria-hidden="true" /></span>
                 </div>
                 <div className="dashboard-chart-legend">
