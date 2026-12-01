@@ -366,17 +366,17 @@ const Welcome = () => {
             <div className="dashboard-analytics-grid">
               <article className="dashboard-panel dashboard-trend-panel">
                 <div className="dashboard-panel-heading">
-                  <div><h2>Income vs. expenses</h2><p>Your last six monthssss</p></div>
+                  <div><h2>Income vs. expenses</h2><p>Your last six months</p></div>
                   <span className="dashboard-panel-icon"><FiBarChart2 aria-hidden="true" /></span>
                 </div>
                 <div className="dashboard-chart-legend">
-                  <span><i className="legend-income" /> Incomeee</span>
-                  <span><i className="legend-expense" /> Expensesss</span>
+                  <span><i className="legend-income" /> Income</span>
+                  <span><i className="legend-expense" /> Expenses</span>
                 </div>
                 {chartError ? (
                   <EmptyChart message={chartError} />
                 ) : loading ? (
-                  <div className="dashboard-chart-loading">Loading your financial historyyy…</div>
+                  <div className="dashboard-chart-loading">Loading your financial history…</div>
                 ) : monthlyData.every((month) => month.income === 0 && month.expenses === 0) ? (
                   <EmptyChart message="Add income or expenses to see your monthly trends." />
                 ) : (
