@@ -328,7 +328,7 @@ const Welcome = () => {
           <section className="dashboard-feature-section">
             <div className="dashboard-section-heading">
               <div>
-                <span className="dashboard-eyebrow">YOUR TOOLS</span>
+                <span className="dashboard-eyebrow">YOUR TOOLSss</span>
                 <h2>Manage your finances</h2>
               </div>
               <span className="dashboard-section-caption">Everything in one place</span>
