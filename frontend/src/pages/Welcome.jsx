@@ -370,8 +370,8 @@ const Welcome = () => {
                   <span className="dashboard-panel-icon"><FiBarChart2 aria-hidden="true" /></span>
                 </div>
                 <div className="dashboard-chart-legend">
-                  <span><i className="legend-income" /> Inco</span>
-                  <span><i className="legend-expense" /> Expen</span>
+                  <span><i className="legend-income" /> Income</span>
+                  <span><i className="legend-expense" /> Expenses</span>
                 </div>
                 {chartError ? (
                   <EmptyChart message={chartError} />
