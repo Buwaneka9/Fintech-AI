@@ -1,92 +1,73 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import {
+  LuChartNoAxesColumnIncreasing,
+  LuChevronLeft,
+  LuChevronRight,
+  LuFileText,
+  LuFolder,
+  LuHouse,
+  LuPlus,
+} from 'react-icons/lu';
+import logo from '../Assests/logo.webp';
 
-const ExepenseSidebar = () => {
-  const [isActive, setIsActive] = useState(false);
+const navigation = [
+  { to: '/Dashboard', label: 'Home', icon: LuHouse, end: true },
+  { to: '/Dashboard-Expenses', label: 'Expenses Dashboard', icon: LuChartNoAxesColumnIncreasing, end: true },
+  { to: '/Add-Expenses', label: 'Add Expense', icon: LuPlus, end: true },
+  { to: '/Get-all-Expens', label: 'All Records', icon: LuFolder, end: true },
+  { to: '/reportExpences', label: 'Reports', icon: LuFileText, end: true },
+];
 
-  const toggleSidebar = () => {
-    setIsActive(prev => !prev);
-  };
+const ExepenseSidebar = ({ collapsed, mobileOpen, onCollapse, onMobileClose }) => (
+  <>
+    {mobileOpen && (
+      <button
+        type="button"
+        className="expenses-sidebar-backdrop"
+        aria-label="Close navigation"
+        onClick={onMobileClose}
+      />
+    )}
+    <aside
+      id="expenses-sidebar"
+      className={`expenses-sidebar${collapsed ? ' expenses-sidebar-collapsed' : ''}${mobileOpen ? ' expenses-sidebar-mobile-open' : ''}`}
+      aria-label="Expenses navigation"
+    >
+      <NavLink to="/Dashboard" className="expenses-brand" onClick={onMobileClose}>
+        <span className="expenses-brand-mark"><img src={logo} alt="" /></span>
+        {!collapsed && <span>Fintech<span>AI</span></span>}
+      </NavLink>
 
-  return (
-    <div className="flex">
-      <aside
-        className={`fixed top-0 left-0 h-full w-60 bg-[#1c0f13] p-6 shadow-2xl transition-transform duration-300 z-20 ${isActive ? 'translate-x-0' : '-translate-x-64'
-          }`}
-      >
-        <div className="mb-8 text-center">
-          <img
-            className="mx-auto h-20 w-20 rounded-full border border-red-500 object-cover"
-            src="src/Assests/logo.webp"
-            alt="Fintech logo"
-          />
-          <h3 className="mt-4 text-xl font-semibold text-white">Fintech</h3>
-          <p className="text-sm text-red-200">Expense Management</p>
-        </div>
-
-        <nav>
-          <ul className="space-y-2">
-            <li>
-              <a
-                href="/Dashboard"
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-50 transition-colors duration-200 hover:bg-red-600/20 hover:text-white"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/20 text-red-100">🏠</span>
-                <span>Home</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="/Dashboard-Expenses"
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-50 transition-colors duration-200 hover:bg-red-600/20 hover:text-white"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/20 text-red-100">📊</span>
-                <span>Expenses Dashboard</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="/Add-Expenses"
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-50 transition-colors duration-200 hover:bg-red-600/20 hover:text-white"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/20 text-red-100">➕</span>
-                <span>Add Expense</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="/Get-all-Expens"
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-50 transition-colors duration-200 hover:bg-red-600/20 hover:text-white"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/20 text-red-100">📁</span>
-                <span>All Records</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="/reportExpences"
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-50 transition-colors duration-200 hover:bg-red-600/20 hover:text-white"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/20 text-red-100">📋</span>
-                <span>Reports</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </aside>
-
-      <div className={`flex-1 transition-all duration-300 ${isActive ? 'ml-60' : 'ml-0'}`}>
-        <header className="flex items-center justify-between bg-[#1c0f13] p-5 shadow-lg">
-          <button
-            onClick={toggleSidebar}
-            aria-label="Toggle sidebar"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-red-500 bg-red-500/15 text-white transition hover:bg-red-500/25"
+      <span className="expenses-nav-label">{!collapsed && 'MENU'}</span>
+      <nav className="expenses-nav">
+        {navigation.map(({ to, label, icon: Icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            onClick={onMobileClose}
+            title={collapsed ? label : undefined}
+            className={({ isActive }) => `expenses-nav-link${isActive ? ' expenses-nav-link-active' : ''}`}
           >
-            ☰
-          </button>
-        </header>
-      </div>
-    </div>
-  );
-};
+            <Icon aria-hidden="true" />
+            {!collapsed && <span>{label}</span>}
+            {!collapsed && <span className="expenses-nav-indicator" />}
+          </NavLink>
+        ))}
+      </nav>
+
+      <button
+        type="button"
+        className="expenses-sidebar-collapse"
+        onClick={onCollapse}
+        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+      >
+        {collapsed ? <LuChevronRight /> : <><LuChevronLeft /><span>Collapse menu</span></>}
+      </button>
+    </aside>
+  </>
+);
 
 export default ExepenseSidebar;

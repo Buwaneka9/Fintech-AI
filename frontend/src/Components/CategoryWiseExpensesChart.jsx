@@ -1,42 +1,96 @@
-import React, { useEffect, useState } from "react";
-import { PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
-import { getCategoryExpenseTotals } from "../services/expensesApi";
+import React, { useEffect, useState } from 'react';
+import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
+import { LuChartPie } from 'react-icons/lu';
+import { getCategoryExpenseTotals } from '../services/expensesApi';
+
+const COLORS = ['#16A36A', '#2563EB', '#F59E0B', '#8B5CF6', '#EF4444', '#0EA5E9'];
 
 const CategoryWiseExpensesChart = () => {
   const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    const fetchCategoryExpenses = async () => {
-      try {
-        const response = await getCategoryExpenseTotals();
+    let active = true;
+
+    getCategoryExpenseTotals()
+      .then((response) => {
+        if (!active) return;
         const formattedData = response.data.map((item) => ({
           name: item._id,
           value: item.totalAmount,
         }));
         setData(formattedData);
-      } catch (error) {
-        console.error("Error fetching category-wise expenses:", error);
-      }
-    };
+      })
+      .catch((fetchError) => {
+        console.error('Error fetching category-wise expenses:', fetchError);
+        if (active) setError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
-    fetchCategoryExpenses();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const COLORS = ["#1e94fb", "#00C49F", "#FFBB28", "#FF8042", "#A020F0", "#FF4560"]; // Customize colors
-
   return (
-    <div className="bg-white p-4 rounded-lg shadow-md w-full max-w-2xl mx-auto">
-      <h2 className="text-black text-xl font-bold mb-4 text-center">Category Wise  Expenses</h2>
-      <PieChart width={400} height={400}>
-        <Pie data={data} cx="50%" cy="50%" outerRadius={120} fill="#8884d8" dataKey="value">
-          {data.map((_, index) => (
-            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-          ))}
-        </Pie>
-        <Tooltip />
-        <Legend />
-      </PieChart>
-    </div>
+    <article className="expenses-chart-card">
+      <div className="expenses-chart-heading">
+        <div>
+          <h2>Category Wise Expenses</h2>
+          <p>See where your money goes</p>
+        </div>
+        <span className="expenses-chart-icon" aria-hidden="true"><LuChartPie /></span>
+      </div>
+      <div className="expenses-category-content">
+        {loading ? (
+          <div className="expenses-chart-state" role="status">Loading expense categories…</div>
+        ) : error ? (
+          <div className="expenses-chart-state" role="status">Expense categories could not be loaded. Please try again later.</div>
+        ) : data.length === 0 ? (
+          <div className="expenses-chart-state">
+            <span className="expenses-chart-empty-icon" aria-hidden="true"><LuChartPie /></span>
+            Add expenses to see your category breakdown.
+          </div>
+        ) : (
+          <>
+            <div className="expenses-category-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={data}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius="57%"
+                    outerRadius="83%"
+                    paddingAngle={3}
+                    stroke="none"
+                  >
+                    {data.map((item, index) => (
+                      <Cell key={`${item.name}-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    formatter={(value, name) => [value, name]}
+                    contentStyle={{ border: '1px solid #E2E8F0', borderRadius: 10, boxShadow: '0 8px 20px rgba(16,29,53,.08)' }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="expenses-category-legend">
+              {data.map((item, index) => (
+                <div className="expenses-category-legend-item" key={`${item.name}-legend-${index}`}>
+                  <span><i style={{ backgroundColor: COLORS[index % COLORS.length] }} />{item.name}</span>
+                  <strong>{item.value}</strong>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </article>
   );
 };
 
